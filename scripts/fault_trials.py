@@ -42,6 +42,7 @@ from ledgerflow.domain.models import SYSTEM_ACCOUNT_ID, Command, Principal
 from ledgerflow.repositories import ledger
 from ledgerflow.services.posting import PostingService
 from scripts.disposable import ROOT, Disposable, disposable_database
+from scripts.provenance import source_state
 
 PRE_POINTS = ["after_reserve", "after_journal", "after_debit", "before_commit"]
 KEY = "fault-client-key-0000"
@@ -59,6 +60,20 @@ def wait_for(condition: Any, what: str, timeout: float = 30) -> None:
         if time.monotonic() > deadline:
             raise TimeoutError(what)
         time.sleep(0.01)
+
+
+def read_marker(path: Path) -> str:
+    """Wait for a marker. Windows can refuse to open a file for a moment after a rename."""
+    content = ""
+
+    def readable() -> bool:
+        nonlocal content
+        with suppress(FileNotFoundError, PermissionError):
+            content = path.read_text().strip()
+        return bool(content)
+
+    wait_for(readable, f"marker {path.name}")
+    return content
 
 
 class Server:
@@ -175,8 +190,7 @@ class Lane:
         try:
             with ThreadPoolExecutor(1) as executor:
                 call = executor.submit(send, self.server.url, body, name, f"{name}:{point}:hang")
-                wait_for(marker.exists, f"{name} marker")
-                result["marker"] = marker.read_text().strip()
+                result["marker"] = read_marker(marker)
                 pid = int(result["marker"].split("pid=")[1].split()[0])
                 visible = self.committed(name)
                 assert len(visible) == (1 if kind == "post_commit" else 0), "wrong visibility"
@@ -403,6 +417,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
     started = datetime.now(UTC)
+    source = source_state()
     out = args.out or ROOT / "benchmarks/results" / f"{started:%Y%m%dT%H%M%SZ}-faults"
     out.mkdir(parents=True, exist_ok=True)
 
@@ -453,15 +468,10 @@ def main() -> int:
         and (args.skip_db_crash or crash["passed"])
         and report["ok"]
     )
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True)
-    dirty = subprocess.run(
-        ["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True
-    )
     summary = {
         "started_at": started.isoformat(),
         "seconds": round((datetime.now(UTC) - started).total_seconds(), 1),
-        "commit": commit.stdout.strip(),
-        "uncommitted_changes": bool(dirty.stdout.strip()),
+        **source,
         "platform": sys.platform,
         "command": "python -m scripts.fault_trials " + " ".join(sys.argv[1:]),
         "process_and_session_kills": kinds,
