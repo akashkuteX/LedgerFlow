@@ -40,3 +40,12 @@ Verified: `35 passed`, including 19 invalid postings tried as both the app role 
 owner, 15 attempts to rewrite history, one negative control for each of the 13 audit checks, and
 60 random operation sequences compared with an in-memory model. The full audit runs after every
 database test.
+
+## Phase 3: concurrency, idempotency, API
+
+Verified: `69 passed`; ruff and mypy clean. Branch-aware coverage: `services/posting.py` 95%,
+`repositories/ledger.py` and `domain/` 100%.
+
+* v1's deadlock case: 100 rounds, one success and one `insufficient_funds` each, 0 deadlocks.
+* 200 opposite-direction transfers in 25 batches of 8 parallel: 0 deadlocks, exact balances.
+* A deliberately provoked real deadlock (outside session, wrong lock order) is retried and posts once.
