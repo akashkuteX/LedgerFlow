@@ -20,8 +20,6 @@ import subprocess
 import sys
 import threading
 import time
-import urllib.error
-import urllib.request
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -55,7 +53,7 @@ class Bench:
             "LEDGERFLOW_ENV": "benchmark",
             "LEDGERFLOW_DB_PORT": str(DB_PORT),
             "LEDGERFLOW_API_PORT": str(API_PORT),
-            "LEDGERFLOW_WORKERS": str(workers),
+            "LEDGERFLOW_API_REPLICAS": str(workers),
             "LEDGERFLOW_POOL_SIZE": str(pool_size),
             "LEDGERFLOW_API_KEYS": f"{API_KEY}:client:bench,{ADMIN_KEY}:admin:ops",
         }
@@ -108,7 +106,7 @@ class Bench:
         self.seed_db = name
         if self.admin(f"SELECT count(*) FROM pg_database WHERE datname = '{name}'"):
             return
-        self.compose("rm", "-sf", "api")
+        self.compose("rm", "-sf", "proxy", "api")
         self.admin("DROP DATABASE IF EXISTS ledgerflow WITH (FORCE)")
         self.admin("CREATE DATABASE ledgerflow OWNER ledger_owner")
         self.compose("run", "--rm", "migrate")
@@ -121,22 +119,31 @@ class Bench:
 
     def reset(self) -> None:
         """Give every run the same starting data, and fresh API processes."""
-        self.compose("rm", "-sf", "api")
+        self.compose("rm", "-sf", "proxy", "api")
         self.admin("DROP DATABASE IF EXISTS ledgerflow WITH (FORCE)")
         self.admin(f"CREATE DATABASE ledgerflow TEMPLATE {self.seed_db} OWNER ledger_owner")
         self.admin("CHECKPOINT")
         self.compose("up", "-d", "--no-deps", "--wait", "api")
+        self.compose("up", "-d", "--no-deps", "--wait", "proxy")
 
     def audit(self) -> dict[str, Any]:
         with self.engine.connect() as conn:
             return audit(conn)
 
     def metrics(self) -> str:
-        request = urllib.request.Request(
-            f"http://127.0.0.1:{API_PORT}/metrics", headers={"Authorization": f"Bearer {ADMIN_KEY}"}
+        """Each replica's own counters, one after another."""
+        script = (
+            "import urllib.request as u; print(u.urlopen(u.Request("
+            f"'http://127.0.0.1:8000/metrics', headers={{'Authorization': 'Bearer {ADMIN_KEY}'}}"
+            ")).read().decode())"
         )
-        with urllib.request.urlopen(request, timeout=10) as response:  # noqa: S310 - localhost
-            return str(response.read().decode())
+        parts = []
+        for index in range(1, self.workers + 1):
+            command = ["docker", "compose", "exec", "-T", "--index", str(index), "api"]
+            command += ["python", "-c", script]
+            done = subprocess.run(command, cwd=ROOT, env=self.env, capture_output=True, text=True)
+            parts.append(f"# replica {index}\n{done.stdout or done.stderr}")
+        return "\n".join(parts)
 
 
 def machine_speed(bench: Bench) -> dict[str, Any]:
@@ -226,8 +233,9 @@ class Sampler(threading.Thread):
             name, cpu, memory = line.split("\t")
             if name.startswith(PROJECT):
                 service = name.removeprefix(f"{PROJECT}-").split("-")[0]
-                row[f"{service}_cpu_percent"] = float(cpu.rstrip("%"))
-                row[f"{service}_memory"] = memory.split(" / ")[0]
+                field = f"{service}_cpu_percent"
+                row[field] = round(row.get(field, 0) + float(cpu.rstrip("%")), 2)
+                row.setdefault(f"{service}_memory", []).append(memory.split(" / ")[0])
         self.system.append(row)
 
     def recent_audit(self) -> None:
@@ -281,8 +289,8 @@ def environment(bench: Bench) -> dict[str, Any]:
         "placement": "PostgreSQL, API and load generator share one laptop and one Docker VM",
         "other_running_containers": [n for n in others if not n.startswith(PROJECT)],
         "api": {
-            "workers": bench.workers,
-            "pool_per_worker": bench.pool_size,
+            "replicas": bench.workers,
+            "pool_per_replica": bench.pool_size,
             "python": output(
                 *["docker", "run", "--rm", "--entrypoint", "python"],
                 *["ledgerflow-v2:runtime", "--version"],
@@ -414,7 +422,7 @@ def locust(bench: Bench, users: int, warmup: int, measure: int, hot: bool) -> An
         env = {"BENCH_RUN": run, "BENCH_OUT": "/out", "BENCH_ACCOUNTS": str(bench.accounts)}
         env |= {"BENCH_HOT": "1"} if hot else {}
         args = ["locust", "-f", "loadtests/locustfile.py", "--headless", "--processes", "2"]
-        args += ["--host", "http://api:8000", "-u", str(users), "-r", str(users)]
+        args += ["--host", "http://proxy:8000", "-u", str(users), "-r", str(users)]
         args += ["-t", f"{warmup + measure + 3}s", "--stop-timeout", "15"]
         args += ["--csv", "/out/locust", "--csv-full-history", "--only-summary"]
         args += ["--exit-code-on-error", "0"]
@@ -513,12 +521,12 @@ def main() -> int:
     parser.add_argument("--level-measure", type=int, default=45, help="per ramp or hot level")
     parser.add_argument("--soak-rate", type=float, default=300)
     parser.add_argument("--soak-minutes", type=float, default=30)
-    parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--replicas", type=int, default=8)
     parser.add_argument("--pool-size", type=int, default=2)
     parser.add_argument("--accounts", type=int, default=10_000)
     parser.add_argument("--history", type=int, default=100_000)
     args = parser.parse_args()
-    bench = Bench(args.workers, args.pool_size, args.accounts, args.history)
+    bench = Bench(args.replicas, args.pool_size, args.accounts, args.history)
     bench.prepare()
     steady = [("warmup", args.rate, args.warmup), ("measure", args.rate, args.measure)]
     levels = {"warmup": args.level_warmup, "measure": args.level_measure}
@@ -565,7 +573,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    try:
-        sys.exit(main())
-    except urllib.error.URLError as exc:
-        sys.exit(f"API unreachable: {exc}")
+    sys.exit(main())

@@ -4,7 +4,7 @@ x-app-env: &app-env
   LEDGERFLOW_ENV: ${LEDGERFLOW_ENV:-development}
   LEDGERFLOW_DATABASE_URL: postgresql+psycopg://ledger_app:ledger_app@db:5432/ledgerflow
   LEDGERFLOW_API_KEYS: ${LEDGERFLOW_API_KEYS:-dev-admin-key-000000:admin:ops,dev-client-key-00000:client:alice}
-  LEDGERFLOW_WORKERS: ${LEDGERFLOW_WORKERS:-2}
+  LEDGERFLOW_WORKERS: "1"  # scale with replicas; the proxy balances between them
   LEDGERFLOW_POOL_SIZE: ${LEDGERFLOW_POOL_SIZE:-4}
 
 services:
@@ -66,13 +66,22 @@ services:
 
   api:
     image: ledgerflow-v2:runtime
-    environment:
-      <<: *app-env
-      PROMETHEUS_MULTIPROC_DIR: /tmp/ledgerflow-metrics
-    ports: ["127.0.0.1:${LEDGERFLOW_API_PORT:-18000}:8000"]
+    environment: *app-env
+    deploy: { replicas: "${LEDGERFLOW_API_REPLICAS:-2}" }
     stop_grace_period: 20s
     depends_on:
       migrate: { condition: service_completed_successfully }
+
+  proxy:
+    image: haproxy:3.0-alpine
+    volumes: ["./docker/haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    ports: ["127.0.0.1:${LEDGERFLOW_API_PORT:-18000}:8000"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health/ready"]
+      interval: 2s
+      retries: 30
+    depends_on:
+      api: { condition: service_healthy }
 
   worker:
     image: ledgerflow-v2:runtime

@@ -22,7 +22,7 @@ Item = tuple[str, dict[str, Any]]
 
 async def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", default="http://api:8000")
+    parser.add_argument("--url", default="http://proxy:8000")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run", required=True)
     parser.add_argument("--unique", type=int, default=1_000)

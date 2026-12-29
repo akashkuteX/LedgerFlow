@@ -14,7 +14,8 @@ router = APIRouter(tags=["operations"])
 
 
 @router.get("/health/live")
-def live() -> dict[str, str]:
+async def live() -> dict[str, str]:
+    # On the event loop, so a full thread pool cannot make a healthy process look dead.
     return {"status": "alive"}
 
 

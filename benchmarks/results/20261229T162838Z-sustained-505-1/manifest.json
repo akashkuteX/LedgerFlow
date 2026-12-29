@@ -1,0 +1,84 @@
+{
+  "run": "20261229T162838Z-sustained-505-1",
+  "scenario": "sustained-505-1",
+  "started_at": "2026-12-29T16:28:38.150821+00:00",
+  "command": "python -m loadtests.run sustained --repeat 1 --rate 505 --warmup 10 --measure 40",
+  "environment": {
+    "commit": "e70fdc230f35b708f1e00ffd39b9b34c8d641655",
+    "uncommitted_changes": true,
+    "host": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "cores": 6,
+      "threads": 12,
+      "ram_gib": 15.8
+    },
+    "docker": {
+      "engine": "29.10.1",
+      "compose": "5.8.1",
+      "vm_cpus": 12,
+      "vm_memory_gib": 7.7,
+      "container_limits": "none"
+    },
+    "placement": "PostgreSQL, API and load generator share one laptop and one Docker VM",
+    "other_running_containers": [
+      "schemantic-postgres-1",
+      "schemantic-redis-1"
+    ],
+    "api": {
+      "replicas": 6,
+      "pool_per_replica": 2,
+      "python": "Python 3.12.16"
+    },
+    "postgresql": {
+      "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "full_page_writes": "on",
+      "shared_buffers": "512MB",
+      "max_wal_size": "4GB",
+      "max_connections": "200",
+      "commit_delay": "0",
+      "wal_compression": "off",
+      "track_commit_timestamp": "on"
+    },
+    "seed": {
+      "accounts": 10000,
+      "history_transfers": 100000
+    },
+    "indexes": [
+      "accounts_owner",
+      "accounts_pkey",
+      "alembic_version_pkc",
+      "feed_cursors_pkey",
+      "idempotency_requests_journal_transaction_id_key",
+      "idempotency_requests_pkey",
+      "journal_entries_account_history",
+      "journal_entries_pkey",
+      "journal_transactions_pkey",
+      "journal_transactions_posted",
+      "journal_transactions_reverses_id_key",
+      "one_entry_per_account",
+      "one_open_issue",
+      "one_system_account_per_currency",
+      "reconciliation_issues_pkey",
+      "reconciliation_issues_reference",
+      "reconciliation_issues_status",
+      "reconciliation_runs_open",
+      "reconciliation_runs_pkey",
+      "reconciliation_runs_scheduled",
+      "settlement_event_conflicts_pkey",
+      "settlement_events_corrects",
+      "settlement_events_pkey",
+      "settlement_events_reference",
+      "transfers_journal_transaction_id_key",
+      "transfers_pkey",
+      "transfers_posted"
+    ]
+  },
+  "raw_files_sha256": {
+    "samples-0.csv.gz": "19f2b81fad04b183eca3b855358a97cb9bd86a91e9e66a49332992a91c54f47e",
+    "samples-1.csv.gz": "f2340c4c065441c9e1a0b7408e0a75867537d02559f9f234acd7ec67888b1d08"
+  },
+  "raw_files_note": "Raw samples stay on the benchmark machine; too large for Git."
+}

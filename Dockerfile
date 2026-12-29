@@ -16,7 +16,7 @@ COPY src ./src
 RUN uv sync --locked --no-default-groups --no-editable
 USER ledger
 EXPOSE 8000
-HEALTHCHECK --interval=5s --timeout=3s --retries=20 \
+HEALTHCHECK --interval=15s --start-period=30s --start-interval=1s --timeout=3s --retries=20 \
   CMD ["python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
 CMD ["python", "-m", "ledgerflow.main"]
 

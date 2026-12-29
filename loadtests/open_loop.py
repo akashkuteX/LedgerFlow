@@ -108,7 +108,7 @@ def parse_phase(value: str) -> Phase:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--url", default="http://api:8000")
+    parser.add_argument("--url", default="http://proxy:8000")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--run", required=True, help="unique prefix for idempotency keys")
     parser.add_argument("--phase", type=parse_phase, action="append", required=True)
