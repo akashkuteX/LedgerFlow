@@ -7,9 +7,14 @@ waits here cannot form a cycle. See docs/correctness.md.
 
 from __future__ import annotations
 
+import random
+import time
+from collections.abc import Callable
 from uuid import UUID
 
 from sqlalchemy import Connection, Engine
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.exc import TimeoutError as PoolTimeout
 
 from ledgerflow.domain.errors import LedgerError
 from ledgerflow.domain.models import (
@@ -19,7 +24,22 @@ from ledgerflow.domain.models import (
     PostingResult,
     Principal,
 )
+from ledgerflow.observability import metrics
 from ledgerflow.repositories import ledger
+
+# The database rolled the transaction back; running it again is safe.
+RETRY_SQLSTATES = {"40P01": "deadlock", "40001": "serialization"}
+# Too slow or too busy right now. The client decides whether to try again with its key.
+BUSY_SQLSTATES = {"55P03", "57014", "53300"}
+# The server or connection went away. The commit may or may not have happened, but running
+# the whole transaction again under the same key resolves that either way.
+LOST_SQLSTATES = {None, "57P01", "57P02", "57P03", "25P03", "08000", "08003", "08006"}
+
+Hook = Callable[[str], None]
+
+
+def no_hook(_: str) -> None:
+    pass
 
 
 class Rejected(Exception):
@@ -31,28 +51,59 @@ class Rejected(Exception):
 
 
 class PostingService:
-    def __init__(self, engine: Engine) -> None:
+    def __init__(self, engine: Engine, max_attempts: int = 5) -> None:
         self._engine = engine
+        self._max_attempts = max_attempts
 
-    def execute(self, principal: Principal, key: str, command: Command) -> PostingResult:
+    def execute(
+        self, principal: Principal, key: str, command: Command, hook: Hook = no_hook
+    ) -> PostingResult:
         """Post ``command`` once for this principal and key, or return the earlier outcome.
 
-        Raises LedgerError for rejections. Returns only after COMMIT succeeds.
+        Raises LedgerError for rejections. Returns only after COMMIT succeeds. Transient
+        database failures rerun the whole transaction, a bounded number of times.
+        ``hook`` is called at named points so fault tests can interrupt them.
         """
         if command.operation != "transfer" and not principal.is_admin:
             raise LedgerError("forbidden")
+        for attempt in range(1, self._max_attempts + 1):
+            try:
+                return self._attempt(principal, key, command, hook)
+            except PoolTimeout as exc:
+                metrics.DB_FAILURES.labels("pool_timeout").inc()
+                raise LedgerError("temporarily_unavailable") from exc
+            except DBAPIError as exc:
+                state = getattr(exc.orig, "sqlstate", None)
+                if state in BUSY_SQLSTATES:
+                    metrics.DB_FAILURES.labels("busy").inc()
+                    raise LedgerError("temporarily_unavailable") from exc
+                if state not in RETRY_SQLSTATES and state not in LOST_SQLSTATES:
+                    raise
+                metrics.DB_RETRIES.labels(RETRY_SQLSTATES.get(state or "", "connection")).inc()
+                if attempt == self._max_attempts:
+                    raise LedgerError("temporarily_unavailable") from exc
+            time.sleep(random.uniform(0, 0.01 * 2**attempt))
+        raise AssertionError("unreachable")
+
+    def _attempt(
+        self, principal: Principal, key: str, command: Command, hook: Hook
+    ) -> PostingResult:
         fingerprint = command.fingerprint(principal.scope)
         rejection: str | None = None
+        started = time.perf_counter()
         with self._engine.begin() as conn:
+            metrics.POOL_WAIT.observe(time.perf_counter() - started)
             if not ledger.reserve_key(conn, principal.scope, key, command.operation, fingerprint):
                 return self._replay(conn, principal.scope, key, fingerprint)
+            hook("after_reserve")
             try:
-                journal_id = self._post(conn, principal, command)
+                journal_id = self._post(conn, principal, command, hook)
                 ledger.decide_posted(conn, principal.scope, key, journal_id)
                 posting = ledger.get_posting(conn, journal_id)
             except Rejected as exc:  # raised only before anything was written to the journal
                 rejection = exc.code
                 ledger.decide_rejected(conn, principal.scope, key, rejection)
+            hook("before_commit")
         if rejection:
             raise LedgerError(rejection)
         return PostingResult(posting, replayed=False)
@@ -66,7 +117,7 @@ class PostingService:
             raise LedgerError(request.error_code, replayed=True)
         return PostingResult(ledger.get_posting(conn, request.journal_transaction_id), True)
 
-    def _post(self, conn: Connection, principal: Principal, command: Command) -> UUID:
+    def _post(self, conn: Connection, principal: Principal, command: Command, hook: Hook) -> UUID:
         reverses_id = None
         if command.reverses is not None:
             original = ledger.find_transfer(conn, command.reverses)
@@ -94,7 +145,9 @@ class PostingService:
             raise Rejected("balance_limit_exceeded")
 
         journal_id = ledger.insert_journal(conn, command.operation, reverses_id)
+        hook("after_journal")
         ledger.insert_entry(conn, journal_id, source, -amount)
+        hook("after_debit")
         ledger.insert_entry(conn, journal_id, destination, amount)
         if command.operation == "transfer":
             ledger.insert_transfer(conn, journal_id, source, destination, amount)
