@@ -6,6 +6,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 import uvicorn
+from anyio import to_thread
 from fastapi import FastAPI
 
 from ledgerflow.api import routes
@@ -27,6 +28,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        # One thread per connection. More would only compete for the pool and the GIL;
+        # waiting requests queue on the event loop instead. See docs/performance.md.
+        to_thread.current_default_thread_limiter().total_tokens = settings.pool_size
         yield
         engine.dispose()
 

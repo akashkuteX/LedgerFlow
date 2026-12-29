@@ -23,7 +23,7 @@ class Settings:
     api_keys: tuple[ApiKey, ...] = field(repr=False, default=())
     env: str = "development"
     workers: int = 1
-    pool_size: int = 8
+    pool_size: int = 4
     pool_timeout_s: float = 5.0
     lock_timeout_ms: int = 3_000
     statement_timeout_ms: int = 10_000
@@ -66,7 +66,7 @@ def load_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         api_keys=parse_api_keys(environ.get("LEDGERFLOW_API_KEYS", "")),
         env=environ.get("LEDGERFLOW_ENV", "development"),
         workers=integer("LEDGERFLOW_WORKERS", 1),
-        pool_size=integer("LEDGERFLOW_POOL_SIZE", 8),
+        pool_size=integer("LEDGERFLOW_POOL_SIZE", 4),
         lock_timeout_ms=integer("LEDGERFLOW_LOCK_TIMEOUT_MS", 3_000),
         statement_timeout_ms=integer("LEDGERFLOW_STATEMENT_TIMEOUT_MS", 10_000),
         reconciliation_interval_s=integer("LEDGERFLOW_RECONCILIATION_INTERVAL_S", 60),

@@ -468,7 +468,7 @@ def main() -> int:
     parser.add_argument("--soak-rate", type=float, default=300)
     parser.add_argument("--soak-minutes", type=float, default=30)
     parser.add_argument("--workers", type=int, default=6)
-    parser.add_argument("--pool-size", type=int, default=8)
+    parser.add_argument("--pool-size", type=int, default=4)
     parser.add_argument("--accounts", type=int, default=10_000)
     parser.add_argument("--history", type=int, default=100_000)
     args = parser.parse_args()

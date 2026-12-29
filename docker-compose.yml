@@ -5,7 +5,7 @@ x-app-env: &app-env
   LEDGERFLOW_DATABASE_URL: postgresql+psycopg://ledger_app:ledger_app@db:5432/ledgerflow
   LEDGERFLOW_API_KEYS: ${LEDGERFLOW_API_KEYS:-dev-admin-key-000000:admin:ops,dev-client-key-00000:client:alice}
   LEDGERFLOW_WORKERS: ${LEDGERFLOW_WORKERS:-2}
-  LEDGERFLOW_POOL_SIZE: ${LEDGERFLOW_POOL_SIZE:-8}
+  LEDGERFLOW_POOL_SIZE: ${LEDGERFLOW_POOL_SIZE:-4}
 
 services:
   db:
