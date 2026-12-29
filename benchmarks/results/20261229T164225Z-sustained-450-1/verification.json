@@ -1,0 +1,14 @@
+{
+  "unique_keys_sent": 27000,
+  "committed": 27000,
+  "transfers_added_to_table": 27000,
+  "acknowledged": 27000,
+  "unacknowledged_but_committed": 0,
+  "unacknowledged_not_committed": 0,
+  "acknowledged_but_missing": 0,
+  "keys_with_two_ids": 0,
+  "id_differs_from_database": 0,
+  "committed_but_never_sent": 0,
+  "extra_transfers": 0,
+  "ok": true
+}
