@@ -1,0 +1,105 @@
+{
+  "run": "20261229T174741Z-ramp-25",
+  "scenario": "ramp-25",
+  "commit": "4e68abfbde8da177ec16918a93e2d0757f87151d",
+  "phases": {
+    "measure": {
+      "start": 1798566505.7965155,
+      "end": 1798566550.7965155,
+      "users": 25,
+      "seconds": 45.0,
+      "offered_requests": 26349,
+      "sent": 26349,
+      "succeeded": 26349,
+      "failures": {},
+      "failure_rate": 0.0,
+      "finished_after_window": 24,
+      "requests_per_s": 585.5,
+      "unique_commits": 26952,
+      "unique_commits_per_s": 598.93,
+      "new_transfer_latency_ms": {
+        "count": 26349,
+        "p50": 37.74,
+        "p95": 70.05,
+        "p99": 95.96,
+        "max": 451.8
+      },
+      "all_attempts_latency_ms": {
+        "count": 26349,
+        "p50": 37.74,
+        "p95": 70.05,
+        "p99": 95.96,
+        "max": 451.8
+      },
+      "latency_ms_by_kind": {
+        "new": {
+          "count": 26349,
+          "p50": 37.74,
+          "p95": 70.05,
+          "p99": 95.96,
+          "max": 451.8
+        }
+      },
+      "send_delay_ms": {
+        "count": 26349,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "deadlocks": 0,
+  "machine_speed": {
+    "before": {
+      "host_cpu_percent_before_load": 22.6,
+      "one_process_s": 0.377,
+      "ten_processes_median_s": 0.747
+    },
+    "after": {
+      "host_cpu_percent_before_load": 18.2,
+      "one_process_s": 0.307,
+      "ten_processes_median_s": 0.795
+    }
+  },
+  "sampler_errors": [],
+  "rows_before": {
+    "accounts": 10001,
+    "journal_transactions": 110000,
+    "journal_entries": 220000,
+    "transfers": 100000,
+    "idempotency_requests": 110000,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "rows_after": {
+    "accounts": 10001,
+    "journal_transactions": 145987,
+    "journal_entries": 291974,
+    "transfers": 135987,
+    "idempotency_requests": 145987,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "verification": {
+    "unique_keys_sent": 35987,
+    "committed": 35987,
+    "transfers_added_to_table": 35987,
+    "acknowledged": 35987,
+    "unacknowledged_but_committed": 0,
+    "unacknowledged_not_committed": 0,
+    "acknowledged_but_missing": 0,
+    "keys_with_two_ids": 0,
+    "id_differs_from_database": 0,
+    "committed_but_never_sent": 0,
+    "extra_transfers": 0,
+    "ok": true
+  },
+  "gates": {
+    "audit_before_clean": true,
+    "audit_after_clean": true,
+    "audits_during_clean": true,
+    "every_answer_matches_database": true
+  },
+  "passed": true
+}

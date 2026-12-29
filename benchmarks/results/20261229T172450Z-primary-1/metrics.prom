@@ -1,0 +1,559 @@
+# replica 1
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 404.0
+python_gc_objects_collected_total{generation="1"} 57.0
+python_gc_objects_collected_total{generation="2"} 10.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 321.0
+python_gc_collections_total{generation="1"} 29.0
+python_gc_collections_total{generation="2"} 2.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 5.10500864e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 8.7117824e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79856510686e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 261.87
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 20.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP ledgerflow_postings_total Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_total counter
+ledgerflow_postings_total{operation="transfer",outcome="committed"} 44984.0
+# HELP ledgerflow_postings_created Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_created gauge
+ledgerflow_postings_created{operation="transfer",outcome="committed"} 1.7985651344713564e+09
+# HELP ledgerflow_http_request_seconds Request duration by route template.
+# TYPE ledgerflow_http_request_seconds histogram
+ledgerflow_http_request_seconds_bucket{le="0.005",method="GET",route="/health/ready",status="200"} 36.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="GET",route="/health/ready",status="200"} 82.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="GET",route="/health/ready",status="200"} 139.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="GET",route="/health/ready",status="200"} 186.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="GET",route="/health/ready",status="200"} 236.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="GET",route="/health/ready",status="200"} 249.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="GET",route="/health/ready",status="200"} 255.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="GET",route="/health/ready",status="200"} 256.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="GET",route="/health/ready",status="200"} 257.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_count{method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_sum{method="GET",route="/health/ready",status="200"} 6.301020682032686
+ledgerflow_http_request_seconds_bucket{le="0.005",method="POST",route="/v1/transfers",status="201"} 7.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="POST",route="/v1/transfers",status="201"} 7191.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="POST",route="/v1/transfers",status="201"} 23869.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="POST",route="/v1/transfers",status="201"} 36680.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="POST",route="/v1/transfers",status="201"} 43456.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="POST",route="/v1/transfers",status="201"} 44668.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="POST",route="/v1/transfers",status="201"} 44830.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="POST",route="/v1/transfers",status="201"} 44915.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="POST",route="/v1/transfers",status="201"} 44946.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="POST",route="/v1/transfers",status="201"} 44967.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="POST",route="/v1/transfers",status="201"} 44973.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_count{method="POST",route="/v1/transfers",status="201"} 44984.0
+ledgerflow_http_request_seconds_sum{method="POST",route="/v1/transfers",status="201"} 985.1756542646326
+# HELP ledgerflow_http_request_seconds_created Request duration by route template.
+# TYPE ledgerflow_http_request_seconds_created gauge
+ledgerflow_http_request_seconds_created{method="GET",route="/health/ready",status="200"} 1.7985651120886185e+09
+ledgerflow_http_request_seconds_created{method="POST",route="/v1/transfers",status="201"} 1.7985651344751956e+09
+# HELP ledgerflow_db_pool_wait_seconds Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds histogram
+ledgerflow_db_pool_wait_seconds_bucket{le="0.005"} 44924.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.01"} 44964.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.02"} 44975.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.03"} 44982.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.05"} 44983.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.075"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.1"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.15"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.2"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.3"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.5"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="1.0"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="2.0"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="5.0"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="10.0"} 44984.0
+ledgerflow_db_pool_wait_seconds_bucket{le="+Inf"} 44984.0
+ledgerflow_db_pool_wait_seconds_count 44984.0
+ledgerflow_db_pool_wait_seconds_sum 13.898292665428016
+# HELP ledgerflow_db_pool_wait_seconds_created Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds_created gauge
+ledgerflow_db_pool_wait_seconds_created 1.7985651110045264e+09
+# HELP ledgerflow_db_retries_total Transactions rerun after a transient failure.
+# TYPE ledgerflow_db_retries_total counter
+# HELP ledgerflow_db_failures_total Requests turned away as temporarily unavailable.
+# TYPE ledgerflow_db_failures_total counter
+# HELP ledgerflow_settlement_events_total Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_total counter
+ledgerflow_settlement_events_total 0.0
+# HELP ledgerflow_settlement_events_created Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_created gauge
+ledgerflow_settlement_events_created 1.7985651110046337e+09
+# HELP ledgerflow_reconciliation_runs_total Run attempts by result.
+# TYPE ledgerflow_reconciliation_runs_total counter
+# HELP ledgerflow_reconciliation_run_seconds Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds histogram
+ledgerflow_reconciliation_run_seconds_bucket{le="0.05"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.1"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.5"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="1.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="5.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="15.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="60.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="120.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="+Inf"} 0.0
+ledgerflow_reconciliation_run_seconds_count 0.0
+ledgerflow_reconciliation_run_seconds_sum 0.0
+# HELP ledgerflow_reconciliation_run_seconds_created Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds_created gauge
+ledgerflow_reconciliation_run_seconds_created 1.7985651110046616e+09
+# HELP ledgerflow_reconciliation_issues_opened_total Issues opened by type.
+# TYPE ledgerflow_reconciliation_issues_opened_total counter
+
+
+# replica 2
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 404.0
+python_gc_objects_collected_total{generation="1"} 57.0
+python_gc_objects_collected_total{generation="2"} 10.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 327.0
+python_gc_collections_total{generation="1"} 29.0
+python_gc_collections_total{generation="2"} 2.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 5.10353408e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 8.6777856e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79856510729e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 259.62
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 20.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP ledgerflow_postings_total Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_total counter
+ledgerflow_postings_total{operation="transfer",outcome="committed"} 45372.0
+# HELP ledgerflow_postings_created Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_created gauge
+ledgerflow_postings_created{operation="transfer",outcome="committed"} 1.7985651344709325e+09
+# HELP ledgerflow_http_request_seconds Request duration by route template.
+# TYPE ledgerflow_http_request_seconds histogram
+ledgerflow_http_request_seconds_bucket{le="0.005",method="GET",route="/health/ready",status="200"} 42.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="GET",route="/health/ready",status="200"} 94.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="GET",route="/health/ready",status="200"} 145.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="GET",route="/health/ready",status="200"} 198.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="GET",route="/health/ready",status="200"} 245.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="GET",route="/health/ready",status="200"} 257.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="GET",route="/health/ready",status="200"} 262.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="GET",route="/health/ready",status="200"} 263.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="GET",route="/health/ready",status="200"} 264.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="GET",route="/health/ready",status="200"} 265.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="GET",route="/health/ready",status="200"} 265.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_count{method="GET",route="/health/ready",status="200"} 266.0
+ledgerflow_http_request_seconds_sum{method="GET",route="/health/ready",status="200"} 6.814398797869217
+ledgerflow_http_request_seconds_bucket{le="0.005",method="POST",route="/v1/transfers",status="201"} 10.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="POST",route="/v1/transfers",status="201"} 7394.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="POST",route="/v1/transfers",status="201"} 24409.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="POST",route="/v1/transfers",status="201"} 37158.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="POST",route="/v1/transfers",status="201"} 43915.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="POST",route="/v1/transfers",status="201"} 45041.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="POST",route="/v1/transfers",status="201"} 45226.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="POST",route="/v1/transfers",status="201"} 45305.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="POST",route="/v1/transfers",status="201"} 45340.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="POST",route="/v1/transfers",status="201"} 45356.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="POST",route="/v1/transfers",status="201"} 45360.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_count{method="POST",route="/v1/transfers",status="201"} 45372.0
+ledgerflow_http_request_seconds_sum{method="POST",route="/v1/transfers",status="201"} 985.0867900816374
+# HELP ledgerflow_http_request_seconds_created Request duration by route template.
+# TYPE ledgerflow_http_request_seconds_created gauge
+ledgerflow_http_request_seconds_created{method="GET",route="/health/ready",status="200"} 1.7985651122347047e+09
+ledgerflow_http_request_seconds_created{method="POST",route="/v1/transfers",status="201"} 1.7985651344750965e+09
+# HELP ledgerflow_db_pool_wait_seconds Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds histogram
+ledgerflow_db_pool_wait_seconds_bucket{le="0.005"} 45333.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.01"} 45359.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.02"} 45368.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.03"} 45368.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.05"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.075"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.1"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.15"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.2"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.3"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.5"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="1.0"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="2.0"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="5.0"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="10.0"} 45372.0
+ledgerflow_db_pool_wait_seconds_bucket{le="+Inf"} 45372.0
+ledgerflow_db_pool_wait_seconds_count 45372.0
+ledgerflow_db_pool_wait_seconds_sum 13.035536552022677
+# HELP ledgerflow_db_pool_wait_seconds_created Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds_created gauge
+ledgerflow_db_pool_wait_seconds_created 1.7985651110045102e+09
+# HELP ledgerflow_db_retries_total Transactions rerun after a transient failure.
+# TYPE ledgerflow_db_retries_total counter
+# HELP ledgerflow_db_failures_total Requests turned away as temporarily unavailable.
+# TYPE ledgerflow_db_failures_total counter
+# HELP ledgerflow_settlement_events_total Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_total counter
+ledgerflow_settlement_events_total 0.0
+# HELP ledgerflow_settlement_events_created Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_created gauge
+ledgerflow_settlement_events_created 1.7985651110045857e+09
+# HELP ledgerflow_reconciliation_runs_total Run attempts by result.
+# TYPE ledgerflow_reconciliation_runs_total counter
+# HELP ledgerflow_reconciliation_run_seconds Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds histogram
+ledgerflow_reconciliation_run_seconds_bucket{le="0.05"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.1"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.5"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="1.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="5.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="15.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="60.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="120.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="+Inf"} 0.0
+ledgerflow_reconciliation_run_seconds_count 0.0
+ledgerflow_reconciliation_run_seconds_sum 0.0
+# HELP ledgerflow_reconciliation_run_seconds_created Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds_created gauge
+ledgerflow_reconciliation_run_seconds_created 1.79856511100461e+09
+# HELP ledgerflow_reconciliation_issues_opened_total Issues opened by type.
+# TYPE ledgerflow_reconciliation_issues_opened_total counter
+
+
+# replica 3
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 404.0
+python_gc_objects_collected_total{generation="1"} 57.0
+python_gc_objects_collected_total{generation="2"} 10.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 330.0
+python_gc_collections_total{generation="1"} 29.0
+python_gc_collections_total{generation="2"} 2.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 5.10500864e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 8.701952e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79856510776e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 258.35
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 19.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP ledgerflow_postings_total Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_total counter
+ledgerflow_postings_total{operation="transfer",outcome="committed"} 45559.0
+# HELP ledgerflow_postings_created Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_created gauge
+ledgerflow_postings_created{operation="transfer",outcome="committed"} 1.7985651344786825e+09
+# HELP ledgerflow_http_request_seconds Request duration by route template.
+# TYPE ledgerflow_http_request_seconds histogram
+ledgerflow_http_request_seconds_bucket{le="0.005",method="GET",route="/health/ready",status="200"} 36.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="GET",route="/health/ready",status="200"} 81.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="GET",route="/health/ready",status="200"} 127.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="GET",route="/health/ready",status="200"} 174.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="GET",route="/health/ready",status="200"} 224.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="GET",route="/health/ready",status="200"} 241.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="GET",route="/health/ready",status="200"} 244.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="GET",route="/health/ready",status="200"} 244.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="GET",route="/health/ready",status="200"} 245.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_count{method="GET",route="/health/ready",status="200"} 246.0
+ledgerflow_http_request_seconds_sum{method="GET",route="/health/ready",status="200"} 5.8559401980019175
+ledgerflow_http_request_seconds_bucket{le="0.005",method="POST",route="/v1/transfers",status="201"} 11.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="POST",route="/v1/transfers",status="201"} 7481.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="POST",route="/v1/transfers",status="201"} 24657.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="POST",route="/v1/transfers",status="201"} 37448.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="POST",route="/v1/transfers",status="201"} 44053.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="POST",route="/v1/transfers",status="201"} 45238.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="POST",route="/v1/transfers",status="201"} 45409.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="POST",route="/v1/transfers",status="201"} 45490.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="POST",route="/v1/transfers",status="201"} 45521.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="POST",route="/v1/transfers",status="201"} 45543.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="POST",route="/v1/transfers",status="201"} 45547.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_count{method="POST",route="/v1/transfers",status="201"} 45559.0
+ledgerflow_http_request_seconds_sum{method="POST",route="/v1/transfers",status="201"} 985.1611890879576
+# HELP ledgerflow_http_request_seconds_created Request duration by route template.
+# TYPE ledgerflow_http_request_seconds_created gauge
+ledgerflow_http_request_seconds_created{method="GET",route="/health/ready",status="200"} 1.798565112938144e+09
+ledgerflow_http_request_seconds_created{method="POST",route="/v1/transfers",status="201"} 1.7985651344830792e+09
+# HELP ledgerflow_db_pool_wait_seconds Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds histogram
+ledgerflow_db_pool_wait_seconds_bucket{le="0.005"} 45504.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.01"} 45537.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.02"} 45555.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.03"} 45557.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.05"} 45558.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.075"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.1"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.15"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.2"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.3"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.5"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="1.0"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="2.0"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="5.0"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="10.0"} 45559.0
+ledgerflow_db_pool_wait_seconds_bucket{le="+Inf"} 45559.0
+ledgerflow_db_pool_wait_seconds_count 45559.0
+ledgerflow_db_pool_wait_seconds_sum 13.0826701244805
+# HELP ledgerflow_db_pool_wait_seconds_created Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds_created gauge
+ledgerflow_db_pool_wait_seconds_created 1.7985651113863099e+09
+# HELP ledgerflow_db_retries_total Transactions rerun after a transient failure.
+# TYPE ledgerflow_db_retries_total counter
+# HELP ledgerflow_db_failures_total Requests turned away as temporarily unavailable.
+# TYPE ledgerflow_db_failures_total counter
+# HELP ledgerflow_settlement_events_total Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_total counter
+ledgerflow_settlement_events_total 0.0
+# HELP ledgerflow_settlement_events_created Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_created gauge
+ledgerflow_settlement_events_created 1.7985651113864505e+09
+# HELP ledgerflow_reconciliation_runs_total Run attempts by result.
+# TYPE ledgerflow_reconciliation_runs_total counter
+# HELP ledgerflow_reconciliation_run_seconds Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds histogram
+ledgerflow_reconciliation_run_seconds_bucket{le="0.05"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.1"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.5"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="1.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="5.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="15.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="60.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="120.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="+Inf"} 0.0
+ledgerflow_reconciliation_run_seconds_count 0.0
+ledgerflow_reconciliation_run_seconds_sum 0.0
+# HELP ledgerflow_reconciliation_run_seconds_created Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds_created gauge
+ledgerflow_reconciliation_run_seconds_created 1.7985651113864877e+09
+# HELP ledgerflow_reconciliation_issues_opened_total Issues opened by type.
+# TYPE ledgerflow_reconciliation_issues_opened_total counter
+
+
+# replica 4
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 404.0
+python_gc_objects_collected_total{generation="1"} 57.0
+python_gc_objects_collected_total{generation="2"} 10.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 329.0
+python_gc_collections_total{generation="1"} 29.0
+python_gc_collections_total{generation="2"} 2.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="12",patchlevel="16",version="3.12.16"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 5.1052544e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 8.6986752e+07
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79856510844e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 257.44
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 20.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP ledgerflow_postings_total Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_total counter
+ledgerflow_postings_total{operation="transfer",outcome="committed"} 45885.0
+# HELP ledgerflow_postings_created Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_created gauge
+ledgerflow_postings_created{operation="transfer",outcome="committed"} 1.7985651344706783e+09
+# HELP ledgerflow_http_request_seconds Request duration by route template.
+# TYPE ledgerflow_http_request_seconds histogram
+ledgerflow_http_request_seconds_bucket{le="0.005",method="GET",route="/health/ready",status="200"} 41.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="GET",route="/health/ready",status="200"} 83.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="GET",route="/health/ready",status="200"} 135.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="GET",route="/health/ready",status="200"} 185.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="GET",route="/health/ready",status="200"} 237.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="GET",route="/health/ready",status="200"} 253.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="GET",route="/health/ready",status="200"} 257.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="GET",route="/health/ready",status="200"} 257.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_count{method="GET",route="/health/ready",status="200"} 258.0
+ledgerflow_http_request_seconds_sum{method="GET",route="/health/ready",status="200"} 5.81979730958119
+ledgerflow_http_request_seconds_bucket{le="0.005",method="POST",route="/v1/transfers",status="201"} 7.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="POST",route="/v1/transfers",status="201"} 7685.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="POST",route="/v1/transfers",status="201"} 25107.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="POST",route="/v1/transfers",status="201"} 37912.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="POST",route="/v1/transfers",status="201"} 44473.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="POST",route="/v1/transfers",status="201"} 45566.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="POST",route="/v1/transfers",status="201"} 45745.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="POST",route="/v1/transfers",status="201"} 45816.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="POST",route="/v1/transfers",status="201"} 45850.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="POST",route="/v1/transfers",status="201"} 45869.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="POST",route="/v1/transfers",status="201"} 45873.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_count{method="POST",route="/v1/transfers",status="201"} 45885.0
+ledgerflow_http_request_seconds_sum{method="POST",route="/v1/transfers",status="201"} 984.9502436053008
+# HELP ledgerflow_http_request_seconds_created Request duration by route template.
+# TYPE ledgerflow_http_request_seconds_created gauge
+ledgerflow_http_request_seconds_created{method="GET",route="/health/ready",status="200"} 1.7985651134015386e+09
+ledgerflow_http_request_seconds_created{method="POST",route="/v1/transfers",status="201"} 1.7985651344750938e+09
+# HELP ledgerflow_db_pool_wait_seconds Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds histogram
+ledgerflow_db_pool_wait_seconds_bucket{le="0.005"} 45838.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.01"} 45868.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.02"} 45882.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.03"} 45882.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.05"} 45884.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.075"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.1"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.15"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.2"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.3"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.5"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="1.0"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="2.0"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="5.0"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="10.0"} 45885.0
+ledgerflow_db_pool_wait_seconds_bucket{le="+Inf"} 45885.0
+ledgerflow_db_pool_wait_seconds_count 45885.0
+ledgerflow_db_pool_wait_seconds_sum 13.5549496410531
+# HELP ledgerflow_db_pool_wait_seconds_created Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds_created gauge
+ledgerflow_db_pool_wait_seconds_created 1.798565111924964e+09
+# HELP ledgerflow_db_retries_total Transactions rerun after a transient failure.
+# TYPE ledgerflow_db_retries_total counter
+# HELP ledgerflow_db_failures_total Requests turned away as temporarily unavailable.
+# TYPE ledgerflow_db_failures_total counter
+# HELP ledgerflow_settlement_events_total Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_total counter
+ledgerflow_settlement_events_total 0.0
+# HELP ledgerflow_settlement_events_created Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_created gauge
+ledgerflow_settlement_events_created 1.7985651119251318e+09
+# HELP ledgerflow_reconciliation_runs_total Run attempts by result.
+# TYPE ledgerflow_reconciliation_runs_total counter
+# HELP ledgerflow_reconciliation_run_seconds Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds histogram
+ledgerflow_reconciliation_run_seconds_bucket{le="0.05"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.1"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.5"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="1.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="5.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="15.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="60.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="120.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="+Inf"} 0.0
+ledgerflow_reconciliation_run_seconds_count 0.0
+ledgerflow_reconciliation_run_seconds_sum 0.0
+# HELP ledgerflow_reconciliation_run_seconds_created Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds_created gauge
+ledgerflow_reconciliation_run_seconds_created 1.7985651119251833e+09
+# HELP ledgerflow_reconciliation_issues_opened_total Issues opened by type.
+# TYPE ledgerflow_reconciliation_issues_opened_total counter
+

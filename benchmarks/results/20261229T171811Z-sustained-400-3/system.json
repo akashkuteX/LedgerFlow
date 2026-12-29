@@ -1,0 +1,926 @@
+[
+  {
+    "at": 1798564726.7863843,
+    "sessions": 16,
+    "active": 1,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 2214,
+    "xact_rollback": 63,
+    "wal_bytes": 11908446992,
+    "loadgen_cpu_percent": 60.87,
+    "loadgen_memory": [
+      "64.32MiB"
+    ],
+    "proxy_cpu_percent": 25.61,
+    "proxy_memory": [
+      "11.11MiB"
+    ],
+    "api_cpu_percent": 173.45,
+    "api_memory": [
+      "60.45MiB",
+      "60.27MiB",
+      "60.98MiB",
+      "59.85MiB"
+    ],
+    "db_cpu_percent": 134.83,
+    "db_memory": [
+      "734.5MiB"
+    ]
+  },
+  {
+    "at": 1798564738.9762626,
+    "sessions": 16,
+    "active": 5,
+    "waiting_lock": 0,
+    "waiting_lwlock": 3,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 7476,
+    "xact_rollback": 101,
+    "wal_bytes": 11925075712,
+    "loadgen_cpu_percent": 61.75,
+    "loadgen_memory": [
+      "66.81MiB"
+    ],
+    "proxy_cpu_percent": 21.28,
+    "proxy_memory": [
+      "10.56MiB"
+    ],
+    "api_cpu_percent": 172.14,
+    "api_memory": [
+      "60.08MiB",
+      "60.32MiB",
+      "60.78MiB",
+      "60.46MiB"
+    ],
+    "db_cpu_percent": 140.01,
+    "db_memory": [
+      "734.4MiB"
+    ]
+  },
+  {
+    "at": 1798564751.2075834,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 12471,
+    "xact_rollback": 136,
+    "wal_bytes": 11939116320,
+    "loadgen_cpu_percent": 70.79,
+    "loadgen_memory": [
+      "92.08MiB"
+    ],
+    "proxy_cpu_percent": 21.12,
+    "proxy_memory": [
+      "12.07MiB"
+    ],
+    "api_cpu_percent": 219.9,
+    "api_memory": [
+      "60.08MiB",
+      "60.59MiB",
+      "60.83MiB",
+      "60.19MiB"
+    ],
+    "db_cpu_percent": 154.95,
+    "db_memory": [
+      "735.1MiB"
+    ]
+  },
+  {
+    "at": 1798564762.7912092,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 17038,
+    "xact_rollback": 165,
+    "wal_bytes": 11952329376,
+    "loadgen_cpu_percent": 90.3,
+    "loadgen_memory": [
+      "95.57MiB"
+    ],
+    "proxy_cpu_percent": 30.28,
+    "proxy_memory": [
+      "12.6MiB"
+    ],
+    "api_cpu_percent": 455.65,
+    "api_memory": [
+      "72.02MiB",
+      "60.01MiB",
+      "59.87MiB",
+      "60MiB"
+    ],
+    "db_cpu_percent": 308.17,
+    "db_memory": [
+      "735.5MiB"
+    ]
+  },
+  {
+    "at": 1798564774.6823514,
+    "sessions": 16,
+    "active": 1,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 22484,
+    "xact_rollback": 202,
+    "wal_bytes": 11966137776,
+    "loadgen_cpu_percent": 63.91,
+    "loadgen_memory": [
+      "97.62MiB"
+    ],
+    "proxy_cpu_percent": 27.83,
+    "proxy_memory": [
+      "12.02MiB"
+    ],
+    "api_cpu_percent": 185.88,
+    "api_memory": [
+      "61.07MiB",
+      "61.05MiB",
+      "60.11MiB",
+      "60.47MiB"
+    ],
+    "db_cpu_percent": 128.9,
+    "db_memory": [
+      "736.6MiB"
+    ]
+  },
+  {
+    "at": 1798564786.93769,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 27717,
+    "xact_rollback": 239,
+    "wal_bytes": 11980006712,
+    "loadgen_cpu_percent": 57.73,
+    "loadgen_memory": [
+      "100.2MiB"
+    ],
+    "proxy_cpu_percent": 21.36,
+    "proxy_memory": [
+      "11.55MiB"
+    ],
+    "api_cpu_percent": 157.21,
+    "api_memory": [
+      "60.35MiB",
+      "60.35MiB",
+      "60.32MiB",
+      "60.46MiB"
+    ],
+    "db_cpu_percent": 103.86,
+    "db_memory": [
+      "736.6MiB"
+    ]
+  },
+  {
+    "at": 1798564799.3550868,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 32908,
+    "xact_rollback": 277,
+    "wal_bytes": 11994404288,
+    "loadgen_cpu_percent": 65.25,
+    "loadgen_memory": [
+      "103.2MiB"
+    ],
+    "proxy_cpu_percent": 25.94,
+    "proxy_memory": [
+      "12.66MiB"
+    ],
+    "api_cpu_percent": 186.03,
+    "api_memory": [
+      "60.37MiB",
+      "60.11MiB",
+      "60.36MiB",
+      "60.48MiB"
+    ],
+    "db_cpu_percent": 142.38,
+    "db_memory": [
+      "737.3MiB"
+    ]
+  },
+  {
+    "at": 1798564811.5952137,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 37983,
+    "xact_rollback": 312,
+    "wal_bytes": 12008657192,
+    "loadgen_cpu_percent": 93.59,
+    "loadgen_memory": [
+      "105.9MiB"
+    ],
+    "proxy_cpu_percent": 30.42,
+    "proxy_memory": [
+      "16.26MiB"
+    ],
+    "api_cpu_percent": 281.82,
+    "api_memory": [
+      "60.39MiB",
+      "60.62MiB",
+      "60.64MiB",
+      "60MiB"
+    ],
+    "db_cpu_percent": 228.3,
+    "db_memory": [
+      "737MiB"
+    ]
+  },
+  {
+    "at": 1798564823.7000527,
+    "sessions": 16,
+    "active": 7,
+    "waiting_lock": 0,
+    "waiting_lwlock": 4,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 43236,
+    "xact_rollback": 345,
+    "wal_bytes": 12023458712,
+    "loadgen_cpu_percent": 85.45,
+    "loadgen_memory": [
+      "110.5MiB"
+    ],
+    "proxy_cpu_percent": 22.53,
+    "proxy_memory": [
+      "13.54MiB"
+    ],
+    "api_cpu_percent": 421.29,
+    "api_memory": [
+      "61.09MiB",
+      "60.38MiB",
+      "60.39MiB",
+      "60.28MiB"
+    ],
+    "db_cpu_percent": 231.43,
+    "db_memory": [
+      "738.2MiB"
+    ]
+  },
+  {
+    "at": 1798564835.986608,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 48341,
+    "xact_rollback": 383,
+    "wal_bytes": 12037976696,
+    "loadgen_cpu_percent": 60.63,
+    "loadgen_memory": [
+      "112.9MiB"
+    ],
+    "proxy_cpu_percent": 16.35,
+    "proxy_memory": [
+      "12.86MiB"
+    ],
+    "api_cpu_percent": 170.17,
+    "api_memory": [
+      "60.64MiB",
+      "60.12MiB",
+      "60.64MiB",
+      "60.74MiB"
+    ],
+    "db_cpu_percent": 113.29,
+    "db_memory": [
+      "738.1MiB"
+    ]
+  },
+  {
+    "at": 1798564848.1944613,
+    "sessions": 16,
+    "active": 6,
+    "waiting_lock": 0,
+    "waiting_lwlock": 4,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 53381,
+    "xact_rollback": 418,
+    "wal_bytes": 12052332640,
+    "loadgen_cpu_percent": 44.28,
+    "loadgen_memory": [
+      "116.5MiB"
+    ],
+    "proxy_cpu_percent": 10.02,
+    "proxy_memory": [
+      "13.43MiB"
+    ],
+    "api_cpu_percent": 98.99,
+    "api_memory": [
+      "60.9MiB",
+      "60.67MiB",
+      "61.35MiB",
+      "61.5MiB"
+    ],
+    "db_cpu_percent": 84.05,
+    "db_memory": [
+      "738.1MiB"
+    ]
+  },
+  {
+    "at": 1798564860.5162282,
+    "sessions": 16,
+    "active": 1,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 58686,
+    "xact_rollback": 454,
+    "wal_bytes": 12067093024,
+    "loadgen_cpu_percent": 71.75,
+    "loadgen_memory": [
+      "120MiB"
+    ],
+    "proxy_cpu_percent": 26.03,
+    "proxy_memory": [
+      "14.7MiB"
+    ],
+    "api_cpu_percent": 210.35,
+    "api_memory": [
+      "60.64MiB",
+      "60.64MiB",
+      "60.41MiB",
+      "60.53MiB"
+    ],
+    "db_cpu_percent": 177.34,
+    "db_memory": [
+      "738.9MiB"
+    ]
+  },
+  {
+    "at": 1798564872.8752337,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 63848,
+    "xact_rollback": 493,
+    "wal_bytes": 12081831448,
+    "loadgen_cpu_percent": 57.43,
+    "loadgen_memory": [
+      "123.5MiB"
+    ],
+    "proxy_cpu_percent": 18.4,
+    "proxy_memory": [
+      "14.13MiB"
+    ],
+    "api_cpu_percent": 152.62,
+    "api_memory": [
+      "60.65MiB",
+      "60.92MiB",
+      "60.42MiB",
+      "59.78MiB"
+    ],
+    "db_cpu_percent": 109.72,
+    "db_memory": [
+      "739.8MiB"
+    ]
+  },
+  {
+    "at": 1798564884.655875,
+    "sessions": 16,
+    "active": 7,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 68852,
+    "xact_rollback": 523,
+    "wal_bytes": 12095877232,
+    "loadgen_cpu_percent": 68.15,
+    "loadgen_memory": [
+      "124.9MiB"
+    ],
+    "proxy_cpu_percent": 18.13,
+    "proxy_memory": [
+      "13.8MiB"
+    ],
+    "api_cpu_percent": 202.33,
+    "api_memory": [
+      "60.43MiB",
+      "60.66MiB",
+      "61.38MiB",
+      "60.54MiB"
+    ],
+    "db_cpu_percent": 135.02,
+    "db_memory": [
+      "739.7MiB"
+    ]
+  },
+  {
+    "at": 1798564896.9554627,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 74122,
+    "xact_rollback": 558,
+    "wal_bytes": 12110428024,
+    "loadgen_cpu_percent": 62.37,
+    "loadgen_memory": [
+      "127.5MiB"
+    ],
+    "proxy_cpu_percent": 16.87,
+    "proxy_memory": [
+      "14.38MiB"
+    ],
+    "api_cpu_percent": 175.93,
+    "api_memory": [
+      "61.16MiB",
+      "60.65MiB",
+      "60.16MiB",
+      "60.56MiB"
+    ],
+    "db_cpu_percent": 132.45,
+    "db_memory": [
+      "740.5MiB"
+    ]
+  },
+  {
+    "at": 1798564909.476539,
+    "sessions": 16,
+    "active": 4,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 79357,
+    "xact_rollback": 597,
+    "wal_bytes": 12125065736,
+    "loadgen_cpu_percent": 91.2,
+    "loadgen_memory": [
+      "131.9MiB"
+    ],
+    "proxy_cpu_percent": 24.59,
+    "proxy_memory": [
+      "14.4MiB"
+    ],
+    "api_cpu_percent": 212.01,
+    "api_memory": [
+      "60.2MiB",
+      "61.17MiB",
+      "61.65MiB",
+      "59.82MiB"
+    ],
+    "db_cpu_percent": 159.44,
+    "db_memory": [
+      "741.3MiB"
+    ]
+  },
+  {
+    "at": 1798564921.8051863,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 84556,
+    "xact_rollback": 633,
+    "wal_bytes": 12139423112,
+    "loadgen_cpu_percent": 98.82,
+    "loadgen_memory": [
+      "133.5MiB"
+    ],
+    "proxy_cpu_percent": 29.2,
+    "proxy_memory": [
+      "14.17MiB"
+    ],
+    "api_cpu_percent": 304.73,
+    "api_memory": [
+      "60.68MiB",
+      "60.65MiB",
+      "60.68MiB",
+      "60.54MiB"
+    ],
+    "db_cpu_percent": 220.47,
+    "db_memory": [
+      "741MiB"
+    ]
+  },
+  {
+    "at": 1798564933.7750294,
+    "sessions": 16,
+    "active": 7,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 2,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 89557,
+    "xact_rollback": 668,
+    "wal_bytes": 12153227568,
+    "loadgen_cpu_percent": 69.84,
+    "loadgen_memory": [
+      "136.1MiB"
+    ],
+    "proxy_cpu_percent": 24.74,
+    "proxy_memory": [
+      "13.83MiB"
+    ],
+    "api_cpu_percent": 194.74,
+    "api_memory": [
+      "60.46MiB",
+      "61.21MiB",
+      "60.69MiB",
+      "60.83MiB"
+    ],
+    "db_cpu_percent": 157.56,
+    "db_memory": [
+      "741.4MiB"
+    ]
+  },
+  {
+    "at": 1798564945.9681437,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 94748,
+    "xact_rollback": 700,
+    "wal_bytes": 12168216696,
+    "loadgen_cpu_percent": 59.04,
+    "loadgen_memory": [
+      "138.8MiB"
+    ],
+    "proxy_cpu_percent": 23.87,
+    "proxy_memory": [
+      "14.16MiB"
+    ],
+    "api_cpu_percent": 174.54,
+    "api_memory": [
+      "60.72MiB",
+      "60.73MiB",
+      "60.7MiB",
+      "60.35MiB"
+    ],
+    "db_cpu_percent": 134.93,
+    "db_memory": [
+      "742.4MiB"
+    ]
+  },
+  {
+    "at": 1798564958.2673056,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 100021,
+    "xact_rollback": 737,
+    "wal_bytes": 12182435016,
+    "loadgen_cpu_percent": 74.1,
+    "loadgen_memory": [
+      "142.1MiB"
+    ],
+    "proxy_cpu_percent": 27.7,
+    "proxy_memory": [
+      "14.02MiB"
+    ],
+    "api_cpu_percent": 309.79,
+    "api_memory": [
+      "60.78MiB",
+      "60.21MiB",
+      "60.73MiB",
+      "60.61MiB"
+    ],
+    "db_cpu_percent": 165.2,
+    "db_memory": [
+      "742.4MiB"
+    ]
+  },
+  {
+    "at": 1798564970.5844495,
+    "sessions": 16,
+    "active": 15,
+    "waiting_lock": 0,
+    "waiting_lwlock": 14,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 105126,
+    "xact_rollback": 773,
+    "wal_bytes": 12196302984,
+    "loadgen_cpu_percent": 69.38,
+    "loadgen_memory": [
+      "144.6MiB"
+    ],
+    "proxy_cpu_percent": 19.23,
+    "proxy_memory": [
+      "13.69MiB"
+    ],
+    "api_cpu_percent": 193.25,
+    "api_memory": [
+      "60.95MiB",
+      "60.97MiB",
+      "61.45MiB",
+      "61.31MiB"
+    ],
+    "db_cpu_percent": 137.77,
+    "db_memory": [
+      "742.3MiB"
+    ]
+  },
+  {
+    "at": 1798564982.8969371,
+    "sessions": 16,
+    "active": 5,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 110323,
+    "xact_rollback": 811,
+    "wal_bytes": 12210380176,
+    "loadgen_cpu_percent": 74.72,
+    "loadgen_memory": [
+      "147MiB"
+    ],
+    "proxy_cpu_percent": 19.76,
+    "proxy_memory": [
+      "14.11MiB"
+    ],
+    "api_cpu_percent": 211.92,
+    "api_memory": [
+      "60.73MiB",
+      "60.49MiB",
+      "60.99MiB",
+      "59.88MiB"
+    ],
+    "db_cpu_percent": 175.32,
+    "db_memory": [
+      "743.6MiB"
+    ]
+  },
+  {
+    "at": 1798564994.7043903,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 115329,
+    "xact_rollback": 845,
+    "wal_bytes": 12223876120,
+    "loadgen_cpu_percent": 60.35,
+    "loadgen_memory": [
+      "150.5MiB"
+    ],
+    "proxy_cpu_percent": 17.09,
+    "proxy_memory": [
+      "14.11MiB"
+    ],
+    "api_cpu_percent": 167.74,
+    "api_memory": [
+      "60.73MiB",
+      "60.72MiB",
+      "60.51MiB",
+      "60.38MiB"
+    ],
+    "db_cpu_percent": 149.45,
+    "db_memory": [
+      "743.1MiB"
+    ]
+  },
+  {
+    "at": 1798565006.9121668,
+    "sessions": 16,
+    "active": 3,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 120503,
+    "xact_rollback": 882,
+    "wal_bytes": 12294112720,
+    "loadgen_cpu_percent": 59.83,
+    "loadgen_memory": [
+      "153.1MiB"
+    ],
+    "proxy_cpu_percent": 15.93,
+    "proxy_memory": [
+      "13.6MiB"
+    ],
+    "api_cpu_percent": 185.46,
+    "api_memory": [
+      "60.72MiB",
+      "61.99MiB",
+      "61.44MiB",
+      "60.89MiB"
+    ],
+    "db_cpu_percent": 135.44,
+    "db_memory": [
+      "744.5MiB"
+    ]
+  },
+  {
+    "at": 1798565019.3355532,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 125662,
+    "xact_rollback": 913,
+    "wal_bytes": 12313866376,
+    "loadgen_cpu_percent": 114.6,
+    "loadgen_memory": [
+      "156.1MiB"
+    ],
+    "proxy_cpu_percent": 40.56,
+    "proxy_memory": [
+      "14.51MiB"
+    ],
+    "api_cpu_percent": 404.46,
+    "api_memory": [
+      "60.28MiB",
+      "60.78MiB",
+      "60.54MiB",
+      "60.14MiB"
+    ],
+    "db_cpu_percent": 248.47,
+    "db_memory": [
+      "744.7MiB"
+    ]
+  },
+  {
+    "at": 1798565031.660937,
+    "sessions": 16,
+    "active": 6,
+    "waiting_lock": 0,
+    "waiting_lwlock": 2,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 130998,
+    "xact_rollback": 951,
+    "wal_bytes": 12328915744,
+    "loadgen_cpu_percent": 93.94,
+    "loadgen_memory": [
+      "159.2MiB"
+    ],
+    "proxy_cpu_percent": 26.44,
+    "proxy_memory": [
+      "14.25MiB"
+    ],
+    "api_cpu_percent": 288.05,
+    "api_memory": [
+      "60.98MiB",
+      "60.52MiB",
+      "60.52MiB",
+      "60.16MiB"
+    ],
+    "db_cpu_percent": 243.35,
+    "db_memory": [
+      "744.4MiB"
+    ]
+  },
+  {
+    "at": 1798565043.850085,
+    "sessions": 16,
+    "active": 5,
+    "waiting_lock": 0,
+    "waiting_lwlock": 1,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 136072,
+    "xact_rollback": 986,
+    "wal_bytes": 12343135752,
+    "loadgen_cpu_percent": 60.27,
+    "loadgen_memory": [
+      "161.6MiB"
+    ],
+    "proxy_cpu_percent": 16.49,
+    "proxy_memory": [
+      "14.11MiB"
+    ],
+    "api_cpu_percent": 167.11,
+    "api_memory": [
+      "60.29MiB",
+      "60.3MiB",
+      "60.53MiB",
+      "60.86MiB"
+    ],
+    "db_cpu_percent": 127.44,
+    "db_memory": [
+      "745.8MiB"
+    ]
+  },
+  {
+    "at": 1798565055.7959483,
+    "sessions": 16,
+    "active": 1,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 141078,
+    "xact_rollback": 1022,
+    "wal_bytes": 12356631032,
+    "loadgen_cpu_percent": 57.95,
+    "loadgen_memory": [
+      "163.8MiB"
+    ],
+    "proxy_cpu_percent": 15.92,
+    "proxy_memory": [
+      "13.35MiB"
+    ],
+    "api_cpu_percent": 161.68,
+    "api_memory": [
+      "60.51MiB",
+      "61.27MiB",
+      "60.55MiB",
+      "60.66MiB"
+    ],
+    "db_cpu_percent": 107.54,
+    "db_memory": [
+      "745.3MiB"
+    ]
+  },
+  {
+    "at": 1798565067.9910946,
+    "sessions": 16,
+    "active": 0,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 146142,
+    "xact_rollback": 1058,
+    "wal_bytes": 12384315768,
+    "proxy_cpu_percent": 5.74,
+    "proxy_memory": [
+      "11.41MiB"
+    ],
+    "api_cpu_percent": 2.08,
+    "api_memory": [
+      "59.8MiB",
+      "60.05MiB",
+      "59.79MiB",
+      "59.43MiB"
+    ],
+    "db_cpu_percent": 7.95,
+    "db_memory": [
+      "745.2MiB"
+    ]
+  }
+]

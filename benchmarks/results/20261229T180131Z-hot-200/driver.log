@@ -1,0 +1,30 @@
+ Container ledgerflow-bench-loadgen-run-a2a1db1ab524 Creating 
+ Container ledgerflow-bench-loadgen-run-a2a1db1ab524 Created 
+[2026-12-29 18:01:53,689] dceb840638a6/INFO/locust.main: Starting Locust 2.49.0
+[2026-12-29 18:01:53,761] dceb840638a6/INFO/locust.runners: dceb840638a6_0c63515ae5a8453e826c8a0f1a249537 (index 0) reported as ready. 1 workers connected.
+[2026-12-29 18:01:53,762] dceb840638a6/INFO/locust.runners: dceb840638a6_9f68ee7da85e4519889ce613cc58d38a (index 1) reported as ready. 2 workers connected.
+[2026-12-29 18:01:54,761] dceb840638a6/INFO/locust.main: Run time limit set to 63 seconds
+[2026-12-29 18:01:54,762] dceb840638a6/INFO/locust.runners: Sending spawn jobs of 200 users at 200.00 spawn rate to 2 ready workers
+[2026-12-29 18:01:54,786] dceb840638a6/INFO/locust.runners: All users spawned: {"Client": 200} (200 total users)
+[2026-12-29 18:02:54,583] dceb840638a6/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-29 18:02:54,586] dceb840638a6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-29 18:02:54,587] dceb840638a6/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-29 18:02:54,765] dceb840638a6/INFO/locust.runners: Worker 'dceb840638a6_0c63515ae5a8453e826c8a0f1a249537' (index 0) quit. 0 workers ready.
+[2026-12-29 18:02:54,765] dceb840638a6/INFO/locust.runners: Worker 'dceb840638a6_9f68ee7da85e4519889ce613cc58d38a' (index 1) quit. 0 workers ready.
+[2026-12-29 18:02:54,765] dceb840638a6/INFO/locust.runners: The last worker quit, stopping test.
+[2026-12-29 18:02:55,176] dceb840638a6/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-29 18:02:55,185] dceb840638a6/INFO/locust.main: Shutting down (exit code 0)
+[2026-12-29 18:02:55,589] dceb840638a6/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     POST /v1/transfers (new)                                                       56849     0(0.00%) |    214      97    3845    180 |  947.46        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     56849     0(0.00%) |    214      97    3845    180 |  947.46        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     POST /v1/transfers (new)                                                              180    200    210    220    260    320    450    820   2700   3700   3800  56849
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            180    200    210    220    260    320    450    820   2700   3700   3800  56849
+

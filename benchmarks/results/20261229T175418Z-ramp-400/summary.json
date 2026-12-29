@@ -1,0 +1,105 @@
+{
+  "run": "20261229T175418Z-ramp-400",
+  "scenario": "ramp-400",
+  "commit": "4e68abfbde8da177ec16918a93e2d0757f87151d",
+  "phases": {
+    "measure": {
+      "start": 1798566903.1890495,
+      "end": 1798566948.1890495,
+      "users": 400,
+      "seconds": 45.0,
+      "offered_requests": 25579,
+      "sent": 25579,
+      "succeeded": 25579,
+      "failures": {},
+      "failure_rate": 0.0,
+      "finished_after_window": 399,
+      "requests_per_s": 568.4,
+      "unique_commits": 26427,
+      "unique_commits_per_s": 587.27,
+      "new_transfer_latency_ms": {
+        "count": 25579,
+        "p50": 664.6,
+        "p95": 1037.16,
+        "p99": 1141.49,
+        "max": 1296.84
+      },
+      "all_attempts_latency_ms": {
+        "count": 25579,
+        "p50": 664.6,
+        "p95": 1037.16,
+        "p99": 1141.49,
+        "max": 1296.84
+      },
+      "latency_ms_by_kind": {
+        "new": {
+          "count": 25579,
+          "p50": 664.6,
+          "p95": 1037.16,
+          "p99": 1141.49,
+          "max": 1296.84
+        }
+      },
+      "send_delay_ms": {
+        "count": 25579,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "deadlocks": 0,
+  "machine_speed": {
+    "before": {
+      "host_cpu_percent_before_load": 17.0,
+      "one_process_s": 0.337,
+      "ten_processes_median_s": 0.837
+    },
+    "after": {
+      "host_cpu_percent_before_load": 21.7,
+      "one_process_s": 0.318,
+      "ten_processes_median_s": 0.881
+    }
+  },
+  "sampler_errors": [],
+  "rows_before": {
+    "accounts": 10001,
+    "journal_transactions": 110000,
+    "journal_entries": 220000,
+    "transfers": 100000,
+    "idempotency_requests": 110000,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "rows_after": {
+    "accounts": 10001,
+    "journal_transactions": 140709,
+    "journal_entries": 281418,
+    "transfers": 130709,
+    "idempotency_requests": 140709,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "verification": {
+    "unique_keys_sent": 30709,
+    "committed": 30709,
+    "transfers_added_to_table": 30709,
+    "acknowledged": 30709,
+    "unacknowledged_but_committed": 0,
+    "unacknowledged_not_committed": 0,
+    "acknowledged_but_missing": 0,
+    "keys_with_two_ids": 0,
+    "id_differs_from_database": 0,
+    "committed_but_never_sent": 0,
+    "extra_transfers": 0,
+    "ok": true
+  },
+  "gates": {
+    "audit_before_clean": true,
+    "audit_after_clean": true,
+    "audits_during_clean": true,
+    "every_answer_matches_database": true
+  },
+  "passed": true
+}

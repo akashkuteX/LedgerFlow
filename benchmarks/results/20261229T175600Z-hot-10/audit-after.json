@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "snapshot_at": "2026-12-29T17:57:47.539095+00:00",
+  "duration_s": 1.469,
+  "totals": {
+    "accounts": 10001,
+    "journal_transactions": 130669,
+    "journal_entries": 261338,
+    "transfers": 120669,
+    "idempotency_requests": 130669,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "checks": {
+    "postings_without_two_balanced_entries": {
+      "count": 0,
+      "sample": []
+    },
+    "transfers_not_matching_entries": {
+      "count": 0,
+      "sample": []
+    },
+    "transfer_postings_without_transfer": {
+      "count": 0,
+      "sample": []
+    },
+    "funding_or_reversal_malformed": {
+      "count": 0,
+      "sample": []
+    },
+    "balance_differs_from_journal": {
+      "count": 0,
+      "sample": []
+    },
+    "negative_customer_balances": {
+      "count": 0,
+      "sample": []
+    },
+    "currency_not_conserved": {
+      "count": 0,
+      "sample": []
+    },
+    "orphan_entries": {
+      "count": 0,
+      "sample": []
+    },
+    "invalid_amount_or_currency": {
+      "count": 0,
+      "sample": []
+    },
+    "duplicate_idempotency_keys": {
+      "count": 0,
+      "sample": []
+    },
+    "postings_without_exactly_one_key": {
+      "count": 0,
+      "sample": []
+    },
+    "undecided_or_dangling_keys": {
+      "count": 0,
+      "sample": []
+    },
+    "transfers_from_unauthorized_scope": {
+      "count": 0,
+      "sample": []
+    }
+  }
+}

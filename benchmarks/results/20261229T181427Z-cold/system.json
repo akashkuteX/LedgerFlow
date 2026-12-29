@@ -1,0 +1,66 @@
+[
+  {
+    "at": 1798568113.149051,
+    "sessions": 16,
+    "active": 2,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 1,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 2586,
+    "xact_rollback": 62,
+    "wal_bytes": 18264299336,
+    "loadgen_cpu_percent": 22.9,
+    "loadgen_memory": [
+      "64.6MiB"
+    ],
+    "proxy_cpu_percent": 12.05,
+    "proxy_memory": [
+      "11.72MiB"
+    ],
+    "api_cpu_percent": 72.0,
+    "api_memory": [
+      "60.49MiB",
+      "60.7MiB",
+      "60.67MiB",
+      "60.95MiB"
+    ],
+    "db_cpu_percent": 51.75,
+    "db_memory": [
+      "309.8MiB"
+    ]
+  },
+  {
+    "at": 1798568124.5664797,
+    "sessions": 16,
+    "active": 14,
+    "waiting_lock": 0,
+    "waiting_lwlock": 7,
+    "waiting_io": 2,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 6859,
+    "xact_rollback": 96,
+    "wal_bytes": 18278676024,
+    "loadgen_cpu_percent": 26.58,
+    "loadgen_memory": [
+      "93.91MiB"
+    ],
+    "proxy_cpu_percent": 13.59,
+    "proxy_memory": [
+      "16.55MiB"
+    ],
+    "api_cpu_percent": 80.23,
+    "api_memory": [
+      "60.52MiB",
+      "60.52MiB",
+      "59.5MiB",
+      "60.02MiB"
+    ],
+    "db_cpu_percent": 63.33,
+    "db_memory": [
+      "309.6MiB"
+    ]
+  }
+]
