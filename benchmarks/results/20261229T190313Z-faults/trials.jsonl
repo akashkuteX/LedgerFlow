@@ -1,0 +1,240 @@
+{"trial": "pre-commit-0", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22152 at=1798570997.464", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-8", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=8928 at=1798571001.60392", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-16", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12200 at=1798571005.259024", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-24", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26024 at=1798571008.8806834", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-32", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28456 at=1798571013.1181898", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-40", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10124 at=1798571016.6729643", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-48", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28052 at=1798571020.3554761", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-56", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22448 at=1798571024.2718892", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-64", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=16632 at=1798571027.2932866", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-72", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=11676 at=1798571030.8289752", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-80", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=1804 at=1798571034.9787214", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-88", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24932 at=1798571038.4810238", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-96", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7628 at=1798571042.1124728", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-4", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=17932 at=1798571045.7465084", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-12", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=13096 at=1798571049.0791152", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-20", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=28236 at=1798571052.4050136", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-28", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=15936 at=1798571056.202969", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-36", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27716 at=1798571059.4889245", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-44", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=8072 at=1798571063.3643436", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-52", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=11432 at=1798571066.763804", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-60", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22092 at=1798571070.308824", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-68", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=724 at=1798571073.700643", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-76", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=16352 at=1798571077.109673", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-84", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=20096 at=1798571080.4882524", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-92", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=21720 at=1798571084.418841", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-0", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24444 at=1798571088.8374174", "passed": true}
+{"trial": "backend-kill-8", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24444 at=1798571089.1865706", "passed": true}
+{"trial": "backend-kill-16", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24444 at=1798571089.5156915", "passed": true}
+{"trial": "backend-kill-24", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24444 at=1798571089.983562", "passed": true}
+{"trial": "backend-kill-32", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24444 at=1798571090.206246", "passed": true}
+{"trial": "pre-commit-1", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=27556 at=1798570997.351453", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-9", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12412 at=1798571001.457224", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-17", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=8328 at=1798571004.9375927", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-25", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22216 at=1798571008.4050698", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-33", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24832 at=1798571012.382011", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-41", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=15176 at=1798571015.8475952", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-49", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=23708 at=1798571019.4236846", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-57", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=27584 at=1798571022.9307134", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-65", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7704 at=1798571027.2236812", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-73", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25236 at=1798571030.6731558", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-81", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24108 at=1798571034.8453267", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-89", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=27328 at=1798571038.3055966", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-97", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=19284 at=1798571041.7464044", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-5", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=15296 at=1798571045.7711146", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-13", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=10268 at=1798571049.0867417", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-21", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26496 at=1798571052.4050136", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-29", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26808 at=1798571056.1746244", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-37", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26540 at=1798571059.4671986", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-45", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=29088 at=1798571062.8046436", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-53", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=23172 at=1798571066.5937083", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-61", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=20988 at=1798571070.2547855", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-69", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=10156 at=1798571073.6356628", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-77", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=7608 at=1798571076.9886696", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-85", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=10612 at=1798571080.30856", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-93", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27076 at=1798571084.1289737", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-1", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26284 at=1798571088.0066192", "passed": true}
+{"trial": "backend-kill-9", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26284 at=1798571088.2944129", "passed": true}
+{"trial": "backend-kill-17", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26284 at=1798571088.6247845", "passed": true}
+{"trial": "backend-kill-25", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26284 at=1798571088.99121", "passed": true}
+{"trial": "backend-kill-33", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26284 at=1798571089.3114212", "passed": true}
+{"trial": "pre-commit-2", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=27004 at=1798570997.628225", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-10", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=2316 at=1798571001.7761455", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-18", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24612 at=1798571004.7953098", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-26", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=3580 at=1798571008.3876133", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-34", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25396 at=1798571012.362635", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-42", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=20424 at=1798571015.805681", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-50", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7032 at=1798571019.3809097", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-58", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22092 at=1798571022.8944123", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-66", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=18244 at=1798571027.2537315", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-74", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7652 at=1798571030.7382603", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-82", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=5668 at=1798571034.8766074", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-90", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=27536 at=1798571038.3061059", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-98", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25328 at=1798571041.8047295", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-6", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=24800 at=1798571045.9139326", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-14", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=23916 at=1798571049.322976", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-22", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=16204 at=1798571052.6922963", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-30", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=17904 at=1798571056.7721877", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-38", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=24936 at=1798571060.3493817", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-46", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=5628 at=1798571063.2613006", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-54", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=29308 at=1798571066.552081", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-62", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=25728 at=1798571070.2242289", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-70", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19220 at=1798571073.5852048", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-78", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=9372 at=1798571076.9224799", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-86", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19968 at=1798571080.2250967", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-94", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22520 at=1798571084.1289737", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-2", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10696 at=1798571088.0066192", "passed": true}
+{"trial": "backend-kill-10", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10696 at=1798571088.3396583", "passed": true}
+{"trial": "backend-kill-18", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10696 at=1798571088.6579611", "passed": true}
+{"trial": "backend-kill-26", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10696 at=1798571089.0192776", "passed": true}
+{"trial": "backend-kill-34", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10696 at=1798571089.3852706", "passed": true}
+{"trial": "pre-commit-3", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=23036 at=1798570997.53157", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-11", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=16892 at=1798571001.6647816", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-19", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=29580 at=1798571004.7110965", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-27", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24268 at=1798571008.200643", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-35", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24176 at=1798571012.1528296", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-43", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=6204 at=1798571015.5887852", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-51", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12856 at=1798571019.04192", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-59", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=15084 at=1798571023.0609975", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-67", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=16580 at=1798571027.2443419", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-75", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26544 at=1798571030.72945", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-83", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25888 at=1798571034.8909185", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-91", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26328 at=1798571038.3492622", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-99", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28588 at=1798571041.945857", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-7", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=3152 at=1798571046.1421824", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-15", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=28948 at=1798571049.552122", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-23", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=20516 at=1798571053.0520341", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-31", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=15512 at=1798571056.4388518", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-39", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19344 at=1798571059.8769596", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-47", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=18784 at=1798571063.3638072", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-55", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=12308 at=1798571066.763804", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-63", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=1924 at=1798571070.29712", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-71", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=16672 at=1798571073.6986008", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-79", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22368 at=1798571077.1117215", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-87", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=13784 at=1798571080.4951603", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-95", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=25568 at=1798571084.418841", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-3", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21932 at=1798571088.8760905", "passed": true}
+{"trial": "backend-kill-11", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21932 at=1798571089.2070477", "passed": true}
+{"trial": "backend-kill-19", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21932 at=1798571089.5156915", "passed": true}
+{"trial": "backend-kill-27", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21932 at=1798571089.9702475", "passed": true}
+{"trial": "backend-kill-35", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21932 at=1798571090.1975904", "passed": true}
+{"trial": "pre-commit-4", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=16212 at=1798570997.351453", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-12", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=29148 at=1798571001.467695", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-20", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28048 at=1798571005.1216586", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-28", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=14172 at=1798571008.6435218", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-36", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26080 at=1798571012.706932", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-44", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=23296 at=1798571016.2396472", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-52", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=13412 at=1798571019.201073", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-60", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=9012 at=1798571023.3156798", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-68", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=2960 at=1798571027.2686706", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-76", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26244 at=1798571030.7822776", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-84", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=15540 at=1798571034.9431388", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-92", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10352 at=1798571038.43152", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-0", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=8516 at=1798571042.0425344", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-8", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=8232 at=1798571046.0333548", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-16", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=1632 at=1798571049.4525783", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-24", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=10484 at=1798571052.9168754", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-32", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27572 at=1798571056.2376742", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-40", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27048 at=1798571059.5731318", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-48", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=23384 at=1798571062.883415", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-56", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=8672 at=1798571066.7326603", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-64", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=16076 at=1798571070.314105", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-72", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=13492 at=1798571073.7190251", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-80", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=20200 at=1798571077.1235428", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-88", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22388 at=1798571080.5739782", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-96", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19096 at=1798571084.530566", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-4", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28924 at=1798571088.4551165", "passed": true}
+{"trial": "backend-kill-12", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28924 at=1798571088.8520505", "passed": true}
+{"trial": "backend-kill-20", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28924 at=1798571089.1974695", "passed": true}
+{"trial": "backend-kill-28", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28924 at=1798571089.4888053", "passed": true}
+{"trial": "backend-kill-36", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28924 at=1798571089.943159", "passed": true}
+{"trial": "pre-commit-5", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12872 at=1798570997.418485", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-13", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22552 at=1798571001.520608", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-21", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=3820 at=1798571005.1155617", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-29", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22736 at=1798571008.6694417", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-37", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=20560 at=1798571012.702833", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-45", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=15520 at=1798571016.2330663", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-53", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25184 at=1798571019.201073", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-61", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=17380 at=1798571023.285822", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-69", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=11808 at=1798571027.2478392", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-77", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=13968 at=1798571030.7796052", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-85", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=11020 at=1798571034.8881724", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-93", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28552 at=1798571038.318123", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-1", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=11432 at=1798571041.9112742", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-9", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=25708 at=1798571045.798858", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-17", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=16672 at=1798571049.1590374", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-25", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=29032 at=1798571052.4659", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-33", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26696 at=1798571056.291603", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-41", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=25456 at=1798571059.662047", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-49", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=18496 at=1798571062.971477", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-57", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27772 at=1798571066.9136558", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-65", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=5008 at=1798571069.749124", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-73", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=28752 at=1798571073.1717074", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-81", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=4308 at=1798571076.488787", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-89", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=6100 at=1798571080.0062635", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-97", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=29096 at=1798571083.337391", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-5", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28992 at=1798571087.6026442", "passed": true}
+{"trial": "backend-kill-13", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28992 at=1798571087.9912379", "passed": true}
+{"trial": "backend-kill-21", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28992 at=1798571088.3079298", "passed": true}
+{"trial": "backend-kill-29", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28992 at=1798571088.6427445", "passed": true}
+{"trial": "backend-kill-37", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28992 at=1798571089.0286624", "passed": true}
+{"trial": "pre-commit-6", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=17932 at=1798570997.518681", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-14", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=4564 at=1798571001.0401578", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-22", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=29552 at=1798571004.422055", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-30", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25400 at=1798571007.790156", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-38", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=21104 at=1798571011.777755", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-46", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26096 at=1798571015.221413", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-54", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=9188 at=1798571018.639504", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-62", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=3692 at=1798571022.7274034", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-70", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7264 at=1798571026.1395266", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-78", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26452 at=1798571030.0418763", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-86", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=28696 at=1798571033.638303", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-94", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10928 at=1798571037.2359028", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-2", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=11412 at=1798571040.4934943", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-10", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=9304 at=1798571044.5402262", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-18", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=23488 at=1798571047.9443777", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-26", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=28988 at=1798571051.3911674", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-34", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=7564 at=1798571054.8157175", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-42", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22520 at=1798571058.2081053", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-50", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=18676 at=1798571061.663092", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-58", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=17800 at=1798571065.3940644", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-66", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=21956 at=1798571068.8495526", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-74", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=18000 at=1798571072.2967184", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-82", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26776 at=1798571075.8142664", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-90", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19716 at=1798571079.21123", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-98", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=5648 at=1798571082.6393905", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-6", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7236 at=1798571086.1041791", "passed": true}
+{"trial": "backend-kill-14", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7236 at=1798571086.584441", "passed": true}
+{"trial": "backend-kill-22", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7236 at=1798571087.1207244", "passed": true}
+{"trial": "backend-kill-30", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7236 at=1798571087.8149376", "passed": true}
+{"trial": "backend-kill-38", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=7236 at=1798571088.1782126", "passed": true}
+{"trial": "pre-commit-7", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=29604 at=1798570997.373402", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-15", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=29052 at=1798571001.4406633", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-23", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=23568 at=1798571005.1155617", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-31", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24120 at=1798571008.6857507", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-39", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=10976 at=1798571012.7918034", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-47", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=5792 at=1798571015.8199086", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-55", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12972 at=1798571018.798209", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-63", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22088 at=1798571022.7290218", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-71", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=25088 at=1798571026.1395266", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-79", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=26412 at=1798571030.8508146", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-87", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=22736 at=1798571034.9885123", "client_saw": "ReadError", "passed": true}
+{"trial": "pre-commit-95", "kind": "pre_commit", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=24344 at=1798571038.4996672", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-3", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=28328 at=1798571042.119558", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-11", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27484 at=1798571046.1421824", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-19", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=26276 at=1798571049.5247965", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-27", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=27700 at=1798571053.044463", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-35", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=17916 at=1798571056.4352114", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-43", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=9276 at=1798571059.8434808", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-51", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=22124 at=1798571063.2814062", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-59", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=19804 at=1798571066.594267", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-67", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=11620 at=1798571070.2408776", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-75", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=5872 at=1798571073.626945", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-83", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=7404 at=1798571076.9420874", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-91", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=23536 at=1798571080.2631872", "client_saw": "ReadError", "passed": true}
+{"trial": "post-commit-99", "kind": "post_commit", "point": "after_commit", "injected": true, "marker": "after_commit hang pid=18828 at=1798571084.1295407", "client_saw": "ReadError", "passed": true}
+{"trial": "backend-kill-7", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12424 at=1798571087.9961708", "passed": true}
+{"trial": "backend-kill-15", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12424 at=1798571088.3097203", "passed": true}
+{"trial": "backend-kill-23", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12424 at=1798571088.6361446", "passed": true}
+{"trial": "backend-kill-31", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12424 at=1798571089.0059073", "passed": true}
+{"trial": "backend-kill-39", "kind": "backend_kill", "point": "before_commit", "injected": true, "marker": "before_commit hang pid=12424 at=1798571089.3370621", "passed": true}

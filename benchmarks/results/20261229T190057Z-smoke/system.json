@@ -1,0 +1,37 @@
+[
+  {
+    "at": 1798570897.5822332,
+    "sessions": 16,
+    "active": 0,
+    "waiting_lock": 0,
+    "waiting_lwlock": 0,
+    "waiting_io": 0,
+    "idle_in_transaction": 0,
+    "deadlocks": 0,
+    "xact_commit": 271,
+    "xact_rollback": 70,
+    "wal_bytes": 20488636416,
+    "wal_syncs": 963,
+    "wal_sync_ms": 4419.4,
+    "waits": {},
+    "loadgen_cpu_percent": 6.98,
+    "loadgen_memory": [
+      "62.3MiB"
+    ],
+    "proxy_cpu_percent": 2.48,
+    "proxy_memory": [
+      "9.68MiB"
+    ],
+    "api_cpu_percent": 17.95,
+    "api_memory": [
+      "60.73MiB",
+      "59.19MiB",
+      "60.23MiB",
+      "60.7MiB"
+    ],
+    "db_cpu_percent": 25.29,
+    "db_memory": [
+      "255.9MiB"
+    ]
+  }
+]

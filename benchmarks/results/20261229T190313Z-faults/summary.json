@@ -1,0 +1,67 @@
+{
+  "started_at": "2026-12-29T19:03:13.364769+00:00",
+  "seconds": 117.7,
+  "commit": "ab600d9a58da7fe0987656552ba2c0ac88372a3b",
+  "uncommitted_changes": false,
+  "platform": "win32",
+  "command": "python -m scripts.fault_trials --trials 100 --backend-trials 40 --lanes 8",
+  "process_and_session_kills": {
+    "pre_commit": {
+      "trials": 100,
+      "injected": 100,
+      "passed": 100,
+      "by_point": {
+        "before_commit": 100
+      }
+    },
+    "post_commit": {
+      "trials": 100,
+      "injected": 100,
+      "passed": 100,
+      "by_point": {
+        "after_commit": 100
+      }
+    },
+    "backend_kill": {
+      "trials": 40,
+      "injected": 40,
+      "passed": 40,
+      "by_point": {
+        "before_commit": 40
+      }
+    }
+  },
+  "retry_storm": {
+    "client_attempts_by_result": {
+      "201": 600,
+      "ReadTimeout": 547
+    },
+    "intended": 60,
+    "acknowledged": 60,
+    "unresolved": 0,
+    "committed": 60,
+    "acknowledged_but_missing": 0,
+    "different_ids_for_one_key": 0,
+    "id_differs_from_database": 0,
+    "passed": true
+  },
+  "database_crash": {
+    "resolved_before_kill": 945,
+    "readiness_reported_the_outage": true,
+    "seconds_from_kill_to_ready": 5.0,
+    "client_attempts_by_result": {
+      "201": 1888,
+      "503": 22
+    },
+    "intended": 1888,
+    "acknowledged": 1888,
+    "unresolved": 0,
+    "committed": 1888,
+    "acknowledged_but_missing": 0,
+    "different_ids_for_one_key": 0,
+    "id_differs_from_database": 0,
+    "passed": true
+  },
+  "audit_ok": true,
+  "passed": true
+}
