@@ -446,6 +446,18 @@ def meets_targets(summary: dict[str, Any]) -> dict[str, bool]:
     }
 
 
+def sustains(rate: float) -> Callable[[dict[str, Any]], dict[str, bool]]:
+    """The latency and failure targets at a stated rate, without the 500/s requirement."""
+
+    def judge(summary: dict[str, Any]) -> dict[str, bool]:
+        gates = meets_targets(summary)
+        del gates["at_least_500_unique_commits_per_s"]
+        commits = summary["phases"]["measure"]["unique_commits_per_s"]
+        return gates | {"commits_keep_up_with_offered_rate": commits >= rate * 0.99}
+
+    return judge
+
+
 def replay_is_exact(summary: dict[str, Any]) -> dict[str, bool]:
     before, after = summary["rows_before"], summary["rows_after"]
     phases = summary["phases"]
@@ -480,7 +492,18 @@ def recovers(summary: dict[str, Any]) -> dict[str, bool]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    names = ["smoke", "primary", "replay", "ramp", "hot", "mixed", "burst", "cold", "soak"]
+    names = [
+        "smoke",
+        "primary",
+        "sustained",
+        "replay",
+        "ramp",
+        "hot",
+        "mixed",
+        "burst",
+        "cold",
+        "soak",
+    ]
     parser.add_argument("scenarios", nargs="+", choices=names)
     parser.add_argument("--rate", type=float, default=505)
     parser.add_argument("--repeat", type=int, default=3, help="independent primary runs")
@@ -510,6 +533,11 @@ def main() -> int:
             for n in range(args.repeat):
                 load = open_loop(bench, steady, "--seed", f"primary-{n}")
                 done.append(scenario(bench, f"primary-{n + 1}", load, meets_targets))
+        elif name == "sustained":
+            for n in range(args.repeat):
+                load = open_loop(bench, steady, "--seed", f"sustained-{n}")
+                label = f"sustained-{args.rate:g}-{n + 1}"
+                done.append(scenario(bench, label, load, sustains(args.rate)))
         elif name == "replay":
             done.append(scenario(bench, name, replay(bench), replay_is_exact))
         elif name in ("ramp", "hot"):
