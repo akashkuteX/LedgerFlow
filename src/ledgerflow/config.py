@@ -29,6 +29,8 @@ class Settings:
     statement_timeout_ms: int = 10_000
     idle_in_transaction_timeout_ms: int = 15_000
     max_attempts: int = 5
+    reconciliation_interval_s: int = 60
+    settlement_grace_s: int = 3600
     failpoint_token: str = field(repr=False, default="")
     failpoint_dir: str = ""
     host: str = "0.0.0.0"  # noqa: S104 - runs inside a container
@@ -66,6 +68,8 @@ def load_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         pool_size=integer("LEDGERFLOW_POOL_SIZE", 8),
         lock_timeout_ms=integer("LEDGERFLOW_LOCK_TIMEOUT_MS", 3_000),
         statement_timeout_ms=integer("LEDGERFLOW_STATEMENT_TIMEOUT_MS", 10_000),
+        reconciliation_interval_s=integer("LEDGERFLOW_RECONCILIATION_INTERVAL_S", 60),
+        settlement_grace_s=integer("LEDGERFLOW_SETTLEMENT_GRACE_S", 3600),
         failpoint_token=environ.get("LEDGERFLOW_FAILPOINT_TOKEN", ""),
         failpoint_dir=environ.get("LEDGERFLOW_FAILPOINT_DIR", ""),
         host=environ.get("LEDGERFLOW_HOST", "0.0.0.0"),  # noqa: S104

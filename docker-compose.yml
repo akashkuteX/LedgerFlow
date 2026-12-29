@@ -74,5 +74,13 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
+  worker:
+    image: ledgerflow-v2:runtime
+    command: ["python", "-m", "ledgerflow.workers.reconciler"]
+    healthcheck: { disable: true }
+    environment: *app-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
 volumes:
   dbdata:

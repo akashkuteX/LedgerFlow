@@ -3,7 +3,7 @@ calls in its thread pool and never on the event loop."""
 
 from __future__ import annotations
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Header, Query, Request, Response
@@ -17,7 +17,11 @@ from ledgerflow.api.schemas import (
     EntryRead,
     ErrorRead,
     FundingCreate,
+    IssuePage,
+    IssueRead,
     PostingRead,
+    RunCreate,
+    RunRead,
     TransferCreate,
 )
 from ledgerflow.domain.errors import LedgerError
@@ -25,6 +29,7 @@ from ledgerflow.domain.models import SYSTEM_ACCOUNT_ID, Account, Command, Princi
 from ledgerflow.faults import hook_from_header
 from ledgerflow.observability import metrics
 from ledgerflow.repositories import ledger
+from ledgerflow.services import reconciliation
 
 
 def errors(*codes: int) -> dict[int | str, dict[str, Any]]:
@@ -166,3 +171,43 @@ def reverse_transfer(
     """Undo a transfer with a new opposite posting. The original is never changed."""
     command = Command("reversal", reverses=transfer_id)
     return _post(request, response, caller, key, command)
+
+
+def _run(engine: Engine, run_id: UUID) -> RunRead:
+    with engine.connect() as conn:
+        row = reconciliation.get_run(conn, run_id)
+    if row is None:
+        raise LedgerError("not_found")
+    return RunRead.model_validate(dict(row._mapping))
+
+
+@admin.post("/admin/reconciliation/runs", status_code=202)
+def start_run(body: RunCreate, _: Admin, request: Request) -> RunRead:
+    """Queue a run for the reconciliation worker and return at once."""
+    state = request.app.state
+    grace = body.grace_seconds
+    with state.engine.begin() as conn:
+        run_id = reconciliation.request_run(
+            conn, "manual", state.settings.settlement_grace_s if grace is None else grace
+        )
+    return _run(state.engine, run_id)
+
+
+@admin.get("/admin/reconciliation/runs/{run_id}", responses=errors(404))
+def get_run(run_id: UUID, _: Admin, request: Request) -> RunRead:
+    return _run(request.app.state.engine, run_id)
+
+
+@admin.get("/admin/reconciliation/issues")
+def get_issues(
+    _: Admin,
+    request: Request,
+    status: Literal["open", "resolved"] | None = None,
+    cursor: Annotated[str, Query(pattern=r"^[0-9]{1,18}$")] = "0",
+    limit: Annotated[int, Query(ge=1, le=200)] = 50,
+) -> IssuePage:
+    """Oldest first. Resolved issues are kept."""
+    with request.app.state.engine.connect() as conn:
+        rows = reconciliation.list_issues(conn, status, int(cursor), limit + 1)
+    page = [IssueRead.model_validate(dict(r._mapping)) for r in rows[:limit]]
+    return IssuePage(issues=page, next_cursor=str(page[-1].id) if len(rows) > limit else None)

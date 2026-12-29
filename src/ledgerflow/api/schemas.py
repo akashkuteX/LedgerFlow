@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
@@ -94,6 +94,48 @@ class EntryRead(BaseModel):
 class EntryPage(BaseModel):
     entries: list[EntryRead]
     next_cursor: str | None = Field(description="Pass as `cursor` for older entries.")
+
+
+class RunCreate(Request):
+    grace_seconds: int | None = Field(
+        default=None,
+        ge=0,
+        le=30 * 86_400,
+        description="Transfers newer than this are not yet due. Defaults to the server setting.",
+    )
+
+
+class RunRead(BaseModel):
+    id: UUID
+    trigger: str
+    status: str
+    cutoff: datetime
+    grace_seconds: int
+    attempts: int
+    feed_watermark: int | None
+    summary: dict[str, Any] | None
+    error: str | None
+    requested_at: datetime
+    started_at: datetime | None
+    finished_at: datetime | None
+
+
+class IssueRead(BaseModel):
+    id: int
+    issue_type: str
+    reference: str
+    status: str
+    evidence: dict[str, Any]
+    first_run_id: UUID
+    last_run_id: UUID
+    resolved_run_id: UUID | None
+    opened_at: datetime
+    resolved_at: datetime | None
+
+
+class IssuePage(BaseModel):
+    issues: list[IssueRead]
+    next_cursor: str | None
 
 
 class ErrorBody(BaseModel):

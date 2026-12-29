@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import os
 import time
+from collections.abc import Mapping
 from pathlib import Path
 
 from ledgerflow.config import Settings
@@ -30,7 +31,19 @@ def hook_from_header(settings: Settings, header: str | None) -> Hook:
     token, trial, wanted, action = header.split(":")
     if token != settings.failpoint_token or not trial.replace("-", "").isalnum():
         return no_hook
-    directory = Path(settings.failpoint_dir)
+    return make_hook(Path(settings.failpoint_dir), trial, wanted, action)
+
+
+def worker_hook(settings: Settings, environ: Mapping[str, str] = os.environ) -> Hook:
+    """The worker takes its fault from ``LEDGERFLOW_WORKER_FAILPOINT=<trial>:<point>``."""
+    value = environ.get("LEDGERFLOW_WORKER_FAILPOINT")
+    if not value or not settings.failpoint_token or settings.env != "test":
+        return no_hook
+    trial, wanted = value.split(":")
+    return make_hook(Path(settings.failpoint_dir), trial, wanted, "hang")
+
+
+def make_hook(directory: Path, trial: str, wanted: str, action: str) -> Hook:
     fired = False
 
     def hook(point: str) -> None:

@@ -36,6 +36,18 @@ DB_RETRIES = Counter(
 DB_FAILURES = Counter(
     "ledgerflow_db_failures_total", "Requests turned away as temporarily unavailable.", ["reason"]
 )
+SETTLEMENT_EVENTS = Counter("ledgerflow_settlement_events_total", "Bank feed rows ingested.")
+RECONCILIATION_RUNS = Counter(
+    "ledgerflow_reconciliation_runs_total", "Run attempts by result.", ["result"]
+)
+RECONCILIATION_SECONDS = Histogram(
+    "ledgerflow_reconciliation_run_seconds",
+    "Duration of completed runs.",
+    buckets=(0.05, 0.1, 0.5, 1, 5, 15, 60, 120),
+)
+RECONCILIATION_ISSUES = Counter(
+    "ledgerflow_reconciliation_issues_opened_total", "Issues opened by type.", ["issue_type"]
+)
 
 
 def prepare_multiprocess_dir() -> None:
