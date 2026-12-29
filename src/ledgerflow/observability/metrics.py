@@ -4,6 +4,7 @@ the database, not these counters, is the authority on what was committed."""
 from __future__ import annotations
 
 import os
+from contextlib import suppress
 from pathlib import Path
 
 from prometheus_client import (
@@ -13,6 +14,11 @@ from prometheus_client import (
     generate_latest,
     multiprocess,
 )
+
+# With several worker processes the client library opens shared files as soon as a metric is
+# defined, so the directory has to exist before the definitions below.
+if _directory := os.environ.get("PROMETHEUS_MULTIPROC_DIR"):
+    Path(_directory).mkdir(parents=True, exist_ok=True)
 
 _BUCKETS = (0.005, 0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5, 1, 2, 5, 10)
 
@@ -51,12 +57,11 @@ RECONCILIATION_ISSUES = Counter(
 
 
 def prepare_multiprocess_dir() -> None:
-    """Start each server run with an empty shared metrics directory, if one is configured."""
-    if directory := os.environ.get("PROMETHEUS_MULTIPROC_DIR"):
-        path = Path(directory)
-        path.mkdir(parents=True, exist_ok=True)
-        for old in path.glob("*.db"):
-            old.unlink()
+    """Drop counters left by a previous run of the server, if a shared directory is used."""
+    if _directory:
+        for old in Path(_directory).glob("*.db"):
+            with suppress(PermissionError):  # Windows keeps files that are still open
+                old.unlink()
 
 
 def render() -> bytes:
