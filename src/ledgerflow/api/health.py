@@ -19,7 +19,7 @@ def live() -> dict[str, str]:
 def ready(request: Request) -> JSONResponse:
     try:
         with request.app.state.engine.connect() as conn:
-            conn.execute(text("SELECT 1"))
+            conn.execute(text("SELECT 1 FROM accounts LIMIT 1"))
     except SQLAlchemyError:
         return JSONResponse({"status": "unavailable"}, status_code=503)
     return JSONResponse({"status": "ready"})

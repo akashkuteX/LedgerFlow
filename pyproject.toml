@@ -43,8 +43,12 @@ default-groups = ["dev", "bench"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests", "."]
 addopts = "-ra --strict-markers"
-markers = ["heavy: long fault or load tests, run manually or nightly"]
+markers = [
+    "heavy: long fault or load tests, run manually or nightly",
+    "corrupts: negative control that deliberately breaks its own database",
+]
 filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
 
 [tool.coverage.run]
