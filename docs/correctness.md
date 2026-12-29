@@ -70,3 +70,27 @@ retried and counted in `ledgerflow_db_retries_total`.
 | Response lost after commit | Retry returns the original posting |
 
 A 201 is sent only after `COMMIT` returns.
+
+## Reconciliation
+
+The worker compares transfers with settlement events from a **simulated** bank feed. The feed is
+built from what the client intended to send, not from ledger rows, and the API role can only read
+it.
+
+* **When a transfer is due.** A run fixes a cutoff when it is requested. Transfers posted after
+  `cutoff - grace` count as not yet due and are never reported missing. The grace period also has
+  to exceed the longest posting transaction (10 s statement timeout), because `posted_at` is set
+  just before commit.
+* **Which events count.** Voided events and events corrected by a later one are ignored. A pending
+  event gives way to a settled or failed one. All events ingested before the run are considered.
+* **Snapshot.** Findings, resolutions and the run's completion are written in one
+  `REPEATABLE READ` transaction, so the counts in a run agree with each other.
+* **Eventually consistent.** The ledger is never waiting for the bank. A discrepancy appears, and
+  clears, at the next run after the relevant event is ingested.
+* **Issues.** One open issue per type and reference. Repeating a run changes nothing. A fixed
+  problem is marked resolved; if it returns, a new row is opened and the old one stays.
+* **Crashes.** An advisory lock allows one active worker and is released by PostgreSQL if the
+  worker dies. Each feed page commits together with the cursor. An interrupted run is picked up
+  again with its original cutoff, up to 3 attempts.
+
+Reconciliation only reports. It never edits the journal.

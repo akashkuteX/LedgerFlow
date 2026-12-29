@@ -49,3 +49,13 @@ Verified: `69 passed`; ruff and mypy clean. Branch-aware coverage: `services/pos
 * v1's deadlock case: 100 rounds, one success and one `insufficient_funds` each, 0 deadlocks.
 * 200 opposite-direction transfers in 25 batches of 8 parallel: 0 deadlocks, exact balances.
 * A deliberately provoked real deadlock (outside session, wrong lock order) is retried and posts once.
+
+## Phase 4: reconciliation
+
+Verified: `12 passed` in `tests/reconciliation`.
+
+* Acceptance fixture: 1,000 due transfers with 20 missing, 10 wrong amounts, 5 unknown references
+  and 5 conflicting duplicates, plus 20 not yet due and 50 identical repeats. Found 40 of 40, with
+  0 false positives. Repeating the run and resending the feed opened nothing new. After
+  corrections all 40 resolved and 1,020 of 1,020 matched.
+* A real worker process was killed at each of 5 points; a new worker finished with exact results.
