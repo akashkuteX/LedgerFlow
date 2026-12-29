@@ -134,6 +134,19 @@ class Bench:
             return str(response.read().decode())
 
 
+def machine_speed(bench: Bench) -> dict[str, Any]:
+    """Background CPU use on the host, then a fixed computation. See cpu_control.py."""
+    idle = psutil.cpu_percent(interval=2)
+    done = subprocess.run(
+        ["docker", "run", "--rm", "ledgerflow-v2:bench", "python", "-m", "loadtests.cpu_control"],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    speed: dict[str, Any] = json.loads(done.stdout)
+    return {"host_cpu_percent_before_load": idle} | speed
+
+
 class Sampler(threading.Thread):
     """Records waits, locks, WAL and container CPU while load runs, plus a bounded audit of
     recent postings every 30 s. Its own cost is recorded with it."""
@@ -299,6 +312,7 @@ def scenario(
     manifest |= {"command": f"python -m loadtests.run {' '.join(sys.argv[1:])}"}
     manifest |= {"environment": environment(bench)}
     before = bench.audit()
+    speed = {"before": machine_speed(bench)}
     write_json(out / "audit-before.json", before)
     deadlocks = bench.scalar("SELECT deadlocks FROM pg_stat_database WHERE datname='ledgerflow'")
 
@@ -311,6 +325,7 @@ def scenario(
         write_json(out / "system.json", sampler.system)
         write_json(out / "audit-during.json", sampler.audits)
         (out / "metrics.prom").write_text(bench.metrics(), encoding="utf-8", newline="\n")
+    speed["after"] = machine_speed(bench)
     after = bench.audit()
     write_json(out / "audit-after.json", after)
 
@@ -347,6 +362,7 @@ def scenario(
         "commit": manifest["environment"]["commit"],
         "phases": phases,
         "deadlocks": now_deadlocks - deadlocks,
+        "machine_speed": speed,
         "sampler_errors": sampler.errors[:5],
         "rows_before": before["totals"],
         "rows_after": after["totals"],

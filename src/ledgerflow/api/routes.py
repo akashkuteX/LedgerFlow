@@ -53,13 +53,8 @@ admin = APIRouter(prefix="/v1", tags=["admin"], responses=errors(401, 403, 422, 
 
 
 def _post(
-    request: Request,
-    response: Response,
-    caller: Principal,
-    key: str,
-    command: Command,
-    failpoint: str | None = None,
-) -> PostingRead:
+    request: Request, caller: Principal, key: str, command: Command, failpoint: str | None = None
+) -> Response:
     hook = hook_from_header(request.app.state.settings, failpoint)
     outcome = "error"
     try:
@@ -71,9 +66,13 @@ def _post(
     finally:
         metrics.POSTINGS.labels(command.operation, outcome).inc()
     hook("after_commit")
-    if result.replayed:
-        response.headers["Idempotent-Replay"] = "true"
-    return PostingRead.of(result.posting)
+    # Already typed and complete, so skip FastAPI's second round of validation.
+    return Response(
+        PostingRead.of(result.posting).model_dump_json(),
+        status_code=201,
+        media_type="application/json",
+        headers={"Idempotent-Replay": "true"} if result.replayed else None,
+    )
 
 
 def _visible_account(engine: Engine, caller: Principal, account_id: UUID) -> Account:
@@ -84,15 +83,14 @@ def _visible_account(engine: Engine, caller: Principal, account_id: UUID) -> Acc
     return account
 
 
-@router.post("/transfers", status_code=201, responses=errors(404, 409))
+@router.post("/transfers", status_code=201, response_model=PostingRead, responses=errors(404, 409))
 def create_transfer(
     body: TransferCreate,
     key: IdempotencyKey,
     caller: Caller,
     request: Request,
-    response: Response,
     x_failpoint: Failpoint = None,
-) -> PostingRead:
+) -> Response:
     """Move money between two accounts, exactly once per key.
 
     A replay returns the original body and status with `Idempotent-Replay: true`. The same key
@@ -106,7 +104,7 @@ def create_transfer(
         body.amount_minor,
         body.currency,
     )
-    return _post(request, response, caller, key, command, x_failpoint)
+    return _post(request, caller, key, command, x_failpoint)
 
 
 @router.get("/transfers/{transfer_id}", responses=errors(404))
@@ -153,24 +151,31 @@ def create_account(body: AccountCreate, _: Admin, request: Request) -> AccountRe
     return AccountRead.of(account)
 
 
-@admin.post("/admin/funding", status_code=201, responses=errors(404, 409))
+@admin.post(
+    "/admin/funding", status_code=201, response_model=PostingRead, responses=errors(404, 409)
+)
 def fund_account(
-    body: FundingCreate, key: IdempotencyKey, caller: Admin, request: Request, response: Response
-) -> PostingRead:
+    body: FundingCreate, key: IdempotencyKey, caller: Admin, request: Request
+) -> Response:
     """Credit an account from the controlled offset account, as a balanced journal posting."""
     command = Command(
         "funding", SYSTEM_ACCOUNT_ID, body.account_id, body.amount_minor, body.currency
     )
-    return _post(request, response, caller, key, command)
+    return _post(request, caller, key, command)
 
 
-@admin.post("/transfers/{transfer_id}/reversal", status_code=201, responses=errors(404, 409))
+@admin.post(
+    "/transfers/{transfer_id}/reversal",
+    status_code=201,
+    response_model=PostingRead,
+    responses=errors(404, 409),
+)
 def reverse_transfer(
-    transfer_id: UUID, key: IdempotencyKey, caller: Admin, request: Request, response: Response
-) -> PostingRead:
+    transfer_id: UUID, key: IdempotencyKey, caller: Admin, request: Request
+) -> Response:
     """Undo a transfer with a new opposite posting. The original is never changed."""
     command = Command("reversal", reverses=transfer_id)
-    return _post(request, response, caller, key, command)
+    return _post(request, caller, key, command)
 
 
 def _run(engine: Engine, run_id: UUID) -> RunRead:

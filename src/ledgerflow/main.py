@@ -57,6 +57,8 @@ def run() -> None:
         port=settings.port,
         workers=settings.workers,
         access_log=False,
+        proxy_headers=False,
+        server_header=False,
         timeout_graceful_shutdown=15,
     )
 
