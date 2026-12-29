@@ -51,10 +51,12 @@ def make_hook(directory: Path, trial: str, wanted: str, action: str) -> Hook:
         if point != wanted or fired:
             return
         fired = True  # a retried transaction must not trip over the same fault again
-        with open(directory / f"{trial}.reached", "w") as marker:
+        draft = directory / f"{trial}.draft"
+        with open(draft, "w") as marker:
             marker.write(f"{point} {action} pid={os.getpid()} at={time.time()}\n")
             marker.flush()
             os.fsync(marker.fileno())
+        os.replace(draft, directory / f"{trial}.reached")  # never visible half-written
         if action == "error":
             raise InjectedError(point)
         deadline = time.monotonic() + HANG_LIMIT_S
