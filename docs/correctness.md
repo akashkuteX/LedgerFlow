@@ -7,8 +7,8 @@ What LedgerFlow guarantees, what enforces it, and how it is tested. Tests are na
 
 | Rule | Enforced by |
 |---|---|
-| A posting has exactly two entries, opposite and equal, on the expected accounts | Deferred constraint trigger `check_posting`, at `COMMIT` |
-| History never changes | `append_only` triggers reject `UPDATE`, `DELETE` and `TRUNCATE`; a late entry fails `check_posting` |
+| A posting has exactly two entries, opposite and equal, on the expected accounts | Deferred constraint trigger `check_posting`, once per posting at `COMMIT` |
+| History never changes | `append_only` triggers reject `UPDATE`, `DELETE` and `TRUNCATE`; a late entry fails `check_no_late_entry`, because a finished posting already has two |
 | A cached balance equals the sum of its entries | Accounts open at zero, and only the `apply_entry` trigger can move `balance_minor` |
 | A customer balance is never negative | Row lock and check in the service, `CHECK` constraint behind it |
 | One key has one outcome | Primary key `(scope, key)`; outcome is final once set; `pending` cannot commit |

@@ -137,6 +137,38 @@ def test_history_and_balances_cannot_be_rewritten(
     assert bank.balance(ids["a"]) == 95  # type: ignore[arg-type]
 
 
+CHECK_NOW = "SET CONSTRAINTS ALL IMMEDIATE"
+
+
+def test_checking_early_does_not_open_a_gap(
+    bank: Bank, owner_engine: Engine, ids: dict[str, object]
+) -> None:
+    """Pass the posting check first, then try to add to the same open transaction."""
+    funding = [journal("funding"), entry(SYSTEM, -5), entry(":b", 5), key("funding")]
+    attacks = {
+        "third entry": [*GOOD, CHECK_NOW, entry(":c", 1)],
+        "balanced extra pair": [
+            *[*GOOD, CHECK_NOW, "SET CONSTRAINTS ALL DEFERRED"],
+            *[entry(":c", -1), entry(SYSTEM, 1)],
+        ],
+        "second transfer row": [*GOOD, CHECK_NOW, transfer()],
+        "transfer row on funding": [*funding, CHECK_NOW, transfer()],
+        "journal row alone": [journal(), CHECK_NOW],
+    }
+    for engine in (bank.engine, owner_engine):
+        for name, statements in attacks.items():
+            with pytest.raises(DBAPIError):
+                run(engine, statements, ids)
+                pytest.fail(f"committed: {name}")
+    assert bank.count("transfers") == 0
+
+
+def test_no_transfer_row_can_join_an_old_funding(bank: Bank, ids: dict[str, object]) -> None:
+    old = bank.fund(ids["b"], 5).posting.journal_transaction_id  # type: ignore[arg-type]
+    with pytest.raises(DBAPIError):
+        run(bank.engine, [transfer()], ids | {"j": old})
+
+
 def test_app_role_owns_nothing(bank: Bank) -> None:
     assert (
         bank.scalar("SELECT count(*) FROM pg_class WHERE pg_get_userbyid(relowner) = 'ledger_app'")

@@ -97,7 +97,9 @@ class Bench:
         """Build images and create the seed database, or reuse one of the right size."""
         self.compose("build", "migrate", "loadgen")
         self.compose("up", "-d", "--wait", "db")
-        name = f"{SEED_DB}_{self.accounts}_{self.history}"
+        # Named after the newest migration too, so a schema change is always reseeded.
+        schema = sorted(p.stem for p in (ROOT / "migrations/versions").glob("0*.py"))[-1][:4]
+        name = f"{SEED_DB}_{schema}_{self.accounts}_{self.history}"
         self.seed_db = name
         if self.admin(f"SELECT count(*) FROM pg_database WHERE datname = '{name}'"):
             return
