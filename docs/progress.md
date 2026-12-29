@@ -1,0 +1,31 @@
+# Progress log
+
+Each phase lists what was run and what actually came back. Commit SHAs are in `git log`;
+phases map to commits by subject line.
+
+## Phase 0: inspect
+
+**Inventory.** v1 was a 5-file FastAPI app (`app/`), 5 tests, a Locust stub, Compose and one CI
+workflow. It was not under version control, and the GitHub repository was empty, so there was no
+history to preserve. v1 is imported unchanged as the first commit. No benchmark artifacts existed.
+
+**Baseline.** v1 suite on PostgreSQL 16.15: `5 passed`, 89% line coverage.
+
+**Historical deadlock, reproduced.** 100 rounds of two concurrent transfers ($400 and $300 from a
+$500 account) against unmodified v1 code gave 97 `DeadlockDetected` errors out of 200 requests.
+Cause: v1 inserted the `transfers` row first. Its account foreign keys take `FOR KEY SHARE` locks,
+so both transactions held a share lock before each asked for `FOR UPDATE`. Ordering the
+`FOR UPDATE` by account ID could not help, because the cycle was a lock upgrade on one row.
+
+**v1 gaps addressed by v2.** Opening balances bypassed the journal; no authentication; tables made
+by `create_all`; the journal was mutable; reconciliation loaded every row into memory.
+
+**Environment.** Windows 11, i7-10750H (6 cores, 12 threads), 16 GB RAM, Docker with 12 CPUs and
+7.7 GiB. Another project's containers run on this machine and are left alone.
+
+## Phase 1: foundation
+
+Pinned and locked dependencies, settings, Compose with separate owner and runtime roles, Alembic,
+health endpoints, per-test databases, CI definition.
+
+Verified: `10 passed`; ruff and mypy clean; `docker compose up --wait api` reports ready.
