@@ -22,7 +22,7 @@ def make_engine(settings: Settings) -> Engine:
         isolation_level="READ COMMITTED",
         connect_args={
             "options": options,
-            "application_name": "ledgerflow-api",
+            "application_name": settings.application_name,
             "connect_timeout": 5,
         },
     )

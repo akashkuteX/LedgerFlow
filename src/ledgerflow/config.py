@@ -33,6 +33,7 @@ class Settings:
     settlement_grace_s: int = 3600
     failpoint_token: str = field(repr=False, default="")
     failpoint_dir: str = ""
+    application_name: str = "ledgerflow-api"
     host: str = "0.0.0.0"  # noqa: S104 - runs inside a container
     port: int = 8000
 
@@ -72,6 +73,7 @@ def load_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         settlement_grace_s=integer("LEDGERFLOW_SETTLEMENT_GRACE_S", 3600),
         failpoint_token=environ.get("LEDGERFLOW_FAILPOINT_TOKEN", ""),
         failpoint_dir=environ.get("LEDGERFLOW_FAILPOINT_DIR", ""),
+        application_name=environ.get("LEDGERFLOW_APPLICATION_NAME", "ledgerflow-api"),
         host=environ.get("LEDGERFLOW_HOST", "0.0.0.0"),  # noqa: S104
         port=integer("LEDGERFLOW_PORT", 8000),
     )
