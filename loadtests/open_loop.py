@@ -44,7 +44,7 @@ class Driver:
                 count = round(rate * seconds)
                 for i in range(self.process, count, self.args.processes):
                     due = begins + i / rate
-                    if (delay := due - now()) > 0:
+                    while (delay := due - now()) > 0:  # the event loop's clock may run fast
                         await asyncio.sleep(delay)
                     number += 1
                     task = asyncio.create_task(self.request(label, number, due))

@@ -6,6 +6,7 @@ import csv
 import gzip
 import json
 import random
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -26,12 +27,22 @@ FIELDS = [
     "transfer_id",
     "error",
 ]
-# One clock for the whole process: wall time at start, advanced by the monotonic clock.
-_EPOCH = time.time() - time.perf_counter()
+
+
+def _ticks() -> float:
+    """Seconds from the hardware clock. Time sync may run CLOCK_MONOTONIC several percent fast
+    inside a virtual machine (see clock_check.py), so it is not used where RAW exists."""
+    if sys.platform == "linux":
+        return time.clock_gettime(time.CLOCK_MONOTONIC_RAW)
+    return time.perf_counter()
+
+
+# One clock for the whole process: wall time at start, advanced only by the hardware clock.
+_EPOCH = time.time() - _ticks()
 
 
 def now() -> float:
-    return _EPOCH + time.perf_counter()
+    return _EPOCH + _ticks()
 
 
 class Workload:

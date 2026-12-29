@@ -1,7 +1,10 @@
 """Turn raw samples and the database's own records into one scenario summary.
 
-Throughput is counted from PostgreSQL commit timestamps, never from HTTP responses. Percentiles
-are nearest-rank over every raw sample; nothing is averaged.
+Throughput counts rows PostgreSQL committed, never HTTP responses alone: a transfer counts in the
+second its first answer arrived, and only if the database holds that key with that transfer ID.
+The commit timestamp proves the row was committed but does not place it in time, because a virtual
+machine's wall clock can step by more than a second. Percentiles are nearest-rank over every raw
+sample; nothing is averaged.
 """
 
 from __future__ import annotations
@@ -137,13 +140,26 @@ def verify(
     return result | {"ok": all(result[k] == 0 for k in must_be_zero)}
 
 
+def commit_times(samples: list[Sample], stored: dict[str, Committed]) -> dict[str, float]:
+    """When each stored transfer was first acknowledged, on the load generator's clock.
+
+    The commit happened before this moment. A commit nobody was told about is left out here and
+    reported by ``verify``, so this can undercount throughput but never overcount it.
+    """
+    first: dict[str, float] = {}
+    for s in samples:
+        if s.ok and s.key in stored and stored[s.key].transfer_id == s.transfer_id:
+            first[s.key] = min(s.done, first.get(s.key, math.inf))
+    return first
+
+
 def window_summary(
-    samples: list[Sample], stored: dict[str, Committed], start: float, end: float
+    samples: list[Sample], committed_at: dict[str, float], start: float, end: float
 ) -> dict[str, Any]:
-    """Everything scheduled in [start, end), and every commit that landed in it."""
+    """Everything scheduled in [start, end), and every commit acknowledged in it."""
     inside = [s for s in samples if start <= s.scheduled < end]
     new = [s for s in inside if s.kind == "new"]
-    commits = sum(start <= c.at < end for c in stored.values())
+    commits = sum(start <= at < end for at in committed_at.values())
     problems = Counter(
         s.error or f"http_{s.status}"
         for s in inside
@@ -170,7 +186,7 @@ def window_summary(
     }
 
 
-def per_second(samples: list[Sample], stored: dict[str, Committed]) -> list[dict[str, Any]]:
+def per_second(samples: list[Sample], committed_at: dict[str, float]) -> list[dict[str, Any]]:
     """Commits and latency for each second, used for charts and burst recovery."""
     if not samples:
         return []
@@ -179,7 +195,7 @@ def per_second(samples: list[Sample], stored: dict[str, Committed]) -> list[dict
     for s in samples:
         if s.done:
             latencies[int(s.scheduled - base)].append(s.latency_ms)
-    commits = Counter(int(c.at - base) for c in stored.values())
+    commits = Counter(int(at - base) for at in committed_at.values())
     return [
         {
             "second": n,

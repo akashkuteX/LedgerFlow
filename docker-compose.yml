@@ -21,6 +21,8 @@ services:
       - -cfull_page_writes=on
       # Lets the benchmark attribute transfers by real commit time.
       - -ctrack_commit_timestamp=on
+      # Shows how long the disk takes to make a commit durable.
+      - -ctrack_wal_io_timing=on
       - -cmax_connections=200
       - -cshared_buffers=512MB
       - -cmax_wal_size=4GB

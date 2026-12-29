@@ -30,6 +30,7 @@ from sqlalchemy import create_engine, pool, text
 
 from ledgerflow.audit import audit
 from loadtests import analyze
+from loadtests.clock_check import require_accurate_clock
 from loadtests.common import API_KEY, write_json
 from scripts.disposable import ROOT
 from scripts.provenance import source_state
@@ -94,6 +95,7 @@ class Bench:
     def prepare(self) -> None:
         """Build images and create the seed database, or reuse one of the right size."""
         self.compose("build", "migrate", "loadgen")
+        self.clock_rates = require_accurate_clock()
         self.compose("up", "-d", "--wait", "db")
         # Named after the schema's content, so any migration change is always reseeded.
         schema = hashlib.sha256()
@@ -172,8 +174,15 @@ class Sampler(threading.Thread):
                count(*) FILTER (WHERE state = 'idle in transaction'), count(*)
         FROM pg_stat_activity WHERE application_name = 'ledgerflow-api'"""
     DATABASE = """
-        SELECT deadlocks, xact_commit, xact_rollback, pg_current_wal_lsn() - '0/0'::pg_lsn
+        SELECT deadlocks, xact_commit, xact_rollback, pg_current_wal_lsn() - '0/0'::pg_lsn,
+               (SELECT wal_sync FROM pg_stat_wal), (SELECT wal_sync_time FROM pg_stat_wal)
         FROM pg_stat_database WHERE datname = 'ledgerflow'"""
+    WAITS = """
+        SELECT coalesce(json_object_agg(event, n), '{}') FROM (
+            SELECT wait_event_type || ':' || wait_event AS event, count(*) AS n
+            FROM pg_stat_activity
+            WHERE application_name = 'ledgerflow-api' AND state = 'active'
+              AND wait_event IS NOT NULL GROUP BY 1) waits"""
     RECENT = """
         SELECT count(*), count(*) FILTER (WHERE n <> 2 OR total <> 0),
                (SELECT sum(balance_minor) FROM accounts)
@@ -204,7 +213,9 @@ class Sampler(threading.Thread):
     def sample(self) -> None:
         with self.bench.engine.connect() as conn:
             active, lock, lwlock, io, idle, total = conn.execute(text(self.ACTIVITY)).one()
-            deadlocks, commits, rollbacks, wal = conn.execute(text(self.DATABASE)).one()
+            waits = conn.execute(text(self.WAITS)).scalar()
+            database = conn.execute(text(self.DATABASE)).one()
+        deadlocks, commits, rollbacks, wal, syncs, sync_ms = database
         row: dict[str, Any] = {
             "at": time.time(),
             "sessions": total,
@@ -217,6 +228,10 @@ class Sampler(threading.Thread):
             "xact_commit": commits,
             "xact_rollback": rollbacks,
             "wal_bytes": int(wal),
+            # Cumulative: divide the differences between two samples for the mean flush time.
+            "wal_syncs": syncs,
+            "wal_sync_ms": round(sync_ms, 1),
+            "waits": waits,
         }
         stats = subprocess.run(
             [
@@ -265,7 +280,7 @@ def environment(bench: Bench) -> dict[str, Any]:
     names = [
         *["server_version", "fsync", "synchronous_commit", "full_page_writes", "shared_buffers"],
         *["max_wal_size", "max_connections", "commit_delay", "wal_compression"],
-        "track_commit_timestamp",
+        *["track_commit_timestamp", "track_wal_io_timing"],
     ]
     settings = {name: bench.admin(f"SHOW {name}") for name in names}
     cpus, memory = output("docker", "info", "--format", "{{.NCPU}} {{.MemTotal}}").split()
@@ -285,6 +300,7 @@ def environment(bench: Bench) -> dict[str, Any]:
             "vm_cpus": int(cpus),
             "vm_memory_gib": round(int(memory) / 2**30, 1),
             "container_limits": "none",
+            "clock_seconds_per_host_second": bench.clock_rates,
         },
         "placement": "PostgreSQL, API and load generator share one laptop and one Docker VM",
         "other_running_containers": [n for n in others if not n.startswith(PROJECT)],
@@ -347,12 +363,13 @@ def scenario(
     added = after["totals"]["transfers"] - before["totals"]["transfers"]
     verification = analyze.verify(samples, stored, added)
     write_json(out / "verification.json", verification)
-    write_json(out / "per-second.json", analyze.per_second(samples, stored))
+    committed_at = analyze.commit_times(samples, stored)
+    write_json(out / "per-second.json", analyze.per_second(samples, committed_at))
     phases = {}
     histograms = {}
     for label, window in windows.items():
         bounds = window["start"], window["end"]
-        phases[label] = window | analyze.window_summary(samples, stored, *bounds)
+        phases[label] = window | analyze.window_summary(samples, committed_at, *bounds)
         histograms[label] = analyze.histogram(
             s.latency_ms
             for s in samples
@@ -423,7 +440,7 @@ def locust(bench: Bench, users: int, warmup: int, measure: int, hot: bool) -> An
         env |= {"BENCH_HOT": "1"} if hot else {}
         args = ["locust", "-f", "loadtests/locustfile.py", "--headless", "--processes", "2"]
         args += ["--host", "http://proxy:8000", "-u", str(users), "-r", str(users)]
-        args += ["-t", f"{warmup + measure + 3}s", "--stop-timeout", "15"]
+        args += ["-t", f"{warmup + measure + 8}s", "--stop-timeout", "15"]
         args += ["--csv", "/out/locust", "--csv-full-history", "--only-summary"]
         args += ["--exit-code-on-error", "0"]
         bench.generator(out, args, env)
@@ -485,8 +502,19 @@ def no_failures(summary: dict[str, Any]) -> dict[str, bool]:
     return {"no_failures": not any(p["failures"] for p in summary["phases"].values())}
 
 
-def report_only(_: dict[str, Any]) -> dict[str, bool]:
-    return {}
+def failures_within_limit(summary: dict[str, Any]) -> dict[str, bool]:
+    phases = summary["phases"].values()
+    failed = sum(sum(p["failures"].values()) for p in phases)
+    offered = sum(p["offered_requests"] for p in phases)
+    return {"failure_rate_under_0.1_percent": failed / offered < TARGET_FAILURE_RATE}
+
+
+def endures(summary: dict[str, Any]) -> dict[str, bool]:
+    """Every part of the soak must meet the latency target, not only the run as a whole."""
+    p95 = [p["new_transfer_latency_ms"].get("p95", 1e9) for p in summary["phases"].values()]
+    return failures_within_limit(summary) | {
+        "p95_under_200_ms_in_every_part": max(p95) < TARGET_P95_MS
+    }
 
 
 def recovers(summary: dict[str, Any]) -> dict[str, bool]:
@@ -495,7 +523,9 @@ def recovers(summary: dict[str, Any]) -> dict[str, bool]:
     burst_end = summary["phases"]["burst"]["end"] - begin
     slow = [p["second"] for p in series if p["second"] >= burst_end and (p["p95_ms"] or 0) >= 200]
     summary["recovery_seconds"] = max(slow) + 1 - round(burst_end) if slow else 0
-    return {"recovered_before_the_end": not slow or max(slow) < len(series) - 10}
+    return failures_within_limit(summary) | {
+        "recovered_before_the_end": not slow or max(slow) < len(series) - 10
+    }
 
 
 def main() -> int:
@@ -552,10 +582,10 @@ def main() -> int:
             users = (10, 25, 50, 100, 200, 400) if name == "ramp" else (10, 50, 100, 200)
             for count in users:
                 load = locust(bench, count, **levels, hot=name == "hot")
-                done.append(scenario(bench, f"{name}-{count}", load, report_only))
+                done.append(scenario(bench, f"{name}-{count}", load, failures_within_limit))
         elif name == "mixed":
             load = open_loop(bench, steady, "--mixed")
-            done.append(scenario(bench, name, load, report_only))
+            done.append(scenario(bench, name, load, failures_within_limit))
         elif name == "burst":
             phases = [("steady", args.rate, 60), ("burst", args.rate * 2, 60)]
             phases += [("recovery", args.rate, 120)]
@@ -564,11 +594,11 @@ def main() -> int:
             bench.compose("restart", "db")
             bench.compose("up", "-d", "--wait", "db")
             phases = [("measure", args.rate, 30)]
-            done.append(scenario(bench, name, open_loop(bench, phases), report_only))
+            done.append(scenario(bench, name, open_loop(bench, phases), failures_within_limit))
         elif name == "soak":
             seconds = args.soak_minutes * 60 / 6
             phases = [(f"part-{n}", args.soak_rate, seconds) for n in range(1, 7)]
-            done.append(scenario(bench, name, open_loop(bench, phases), report_only))
+            done.append(scenario(bench, name, open_loop(bench, phases), endures))
     return 0 if all(s["passed"] for s in done) else 1
 
 
