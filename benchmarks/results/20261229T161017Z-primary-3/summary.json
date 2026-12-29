@@ -1,0 +1,153 @@
+{
+  "run": "20261229T161017Z-primary-3",
+  "scenario": "primary-3",
+  "commit": "cd57839548d08a68358c238a39d5e0689b6df7e8",
+  "phases": {
+    "warmup": {
+      "start": 1798560645.3654222,
+      "end": 1798560705.3654222,
+      "offered_per_s": 505.0,
+      "seconds": 60.0,
+      "offered_requests": 30300,
+      "sent": 30300,
+      "succeeded": 30300,
+      "failures": {},
+      "failure_rate": 0.0,
+      "finished_after_window": 162,
+      "requests_per_s": 505.0,
+      "unique_commits": 30835,
+      "unique_commits_per_s": 513.92,
+      "new_transfer_latency_ms": {
+        "count": 30300,
+        "p50": 20.72,
+        "p95": 309.25,
+        "p99": 603.72,
+        "max": 934.3
+      },
+      "all_attempts_latency_ms": {
+        "count": 30300,
+        "p50": 20.72,
+        "p95": 309.25,
+        "p99": 603.72,
+        "max": 934.3
+      },
+      "latency_ms_by_kind": {
+        "new": {
+          "count": 30300,
+          "p50": 20.72,
+          "p95": 309.25,
+          "p99": 603.72,
+          "max": 934.3
+        }
+      },
+      "send_delay_ms": {
+        "count": 30300,
+        "p50": 1.09,
+        "p95": 4.12,
+        "p99": 11.65,
+        "max": 226.7
+      }
+    },
+    "measure": {
+      "start": 1798560705.3654222,
+      "end": 1798561005.3654222,
+      "offered_per_s": 505.0,
+      "seconds": 300.0,
+      "offered_requests": 151500,
+      "sent": 151500,
+      "succeeded": 151500,
+      "failures": {},
+      "failure_rate": 0.0,
+      "finished_after_window": 19,
+      "requests_per_s": 505.0,
+      "unique_commits": 150965,
+      "unique_commits_per_s": 503.22,
+      "new_transfer_latency_ms": {
+        "count": 151500,
+        "p50": 20.95,
+        "p95": 374.31,
+        "p99": 624.31,
+        "max": 1228.68
+      },
+      "all_attempts_latency_ms": {
+        "count": 151500,
+        "p50": 20.95,
+        "p95": 374.31,
+        "p99": 624.31,
+        "max": 1228.68
+      },
+      "latency_ms_by_kind": {
+        "new": {
+          "count": 151500,
+          "p50": 20.95,
+          "p95": 374.31,
+          "p99": 624.31,
+          "max": 1228.68
+        }
+      },
+      "send_delay_ms": {
+        "count": 151500,
+        "p50": 1.11,
+        "p95": 4.18,
+        "p99": 10.48,
+        "max": 196.46
+      }
+    }
+  },
+  "deadlocks": 0,
+  "machine_speed": {
+    "before": {
+      "host_cpu_percent_before_load": 34.1,
+      "one_process_s": 0.289,
+      "ten_processes_median_s": 0.822
+    },
+    "after": {
+      "host_cpu_percent_before_load": 20.8,
+      "one_process_s": 0.29,
+      "ten_processes_median_s": 0.878
+    }
+  },
+  "sampler_errors": [],
+  "rows_before": {
+    "accounts": 10001,
+    "journal_transactions": 110000,
+    "journal_entries": 220000,
+    "transfers": 100000,
+    "idempotency_requests": 110000,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "rows_after": {
+    "accounts": 10001,
+    "journal_transactions": 291800,
+    "journal_entries": 583600,
+    "transfers": 281800,
+    "idempotency_requests": 291800,
+    "rejected": 0,
+    "net_balance_minor": 0
+  },
+  "verification": {
+    "unique_keys_sent": 181800,
+    "committed": 181800,
+    "transfers_added_to_table": 181800,
+    "acknowledged": 181800,
+    "unacknowledged_but_committed": 0,
+    "unacknowledged_not_committed": 0,
+    "acknowledged_but_missing": 0,
+    "keys_with_two_ids": 0,
+    "id_differs_from_database": 0,
+    "committed_but_never_sent": 0,
+    "extra_transfers": 0,
+    "ok": true
+  },
+  "gates": {
+    "audit_before_clean": true,
+    "audit_after_clean": true,
+    "audits_during_clean": true,
+    "every_answer_matches_database": true,
+    "at_least_500_unique_commits_per_s": true,
+    "p95_under_200_ms": false,
+    "failure_rate_under_0.1_percent": true
+  },
+  "passed": false
+}

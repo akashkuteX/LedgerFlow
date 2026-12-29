@@ -1,0 +1,65 @@
+[
+  {
+    "at": 1798560276.841283,
+    "recent_postings": 15807,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.188
+  },
+  {
+    "at": 1798560313.6706507,
+    "recent_postings": 15472,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.203
+  },
+  {
+    "at": 1798560350.0683908,
+    "recent_postings": 15419,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.203
+  },
+  {
+    "at": 1798560386.839076,
+    "recent_postings": 15454,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.25
+  },
+  {
+    "at": 1798560423.7865846,
+    "recent_postings": 15385,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.313
+  },
+  {
+    "at": 1798560460.1054454,
+    "recent_postings": 15449,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.265
+  },
+  {
+    "at": 1798560496.8239717,
+    "recent_postings": 15300,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.281
+  },
+  {
+    "at": 1798560533.7631593,
+    "recent_postings": 15379,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.421
+  },
+  {
+    "at": 1798560570.4286382,
+    "recent_postings": 15412,
+    "bad_postings": 0,
+    "net_balance_minor": 0,
+    "duration_s": 0.39
+  }
+]
