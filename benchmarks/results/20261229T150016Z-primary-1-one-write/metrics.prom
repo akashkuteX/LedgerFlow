@@ -1,0 +1,77 @@
+# HELP ledgerflow_settlement_events_total Bank feed rows ingested.
+# TYPE ledgerflow_settlement_events_total counter
+ledgerflow_settlement_events_total 0.0
+# HELP ledgerflow_postings_total Posting requests by outcome: committed, replayed, rejected or conflict.
+# TYPE ledgerflow_postings_total counter
+ledgerflow_postings_total{operation="transfer",outcome="committed"} 23875.0
+# HELP ledgerflow_db_pool_wait_seconds Time to get a database connection.
+# TYPE ledgerflow_db_pool_wait_seconds histogram
+ledgerflow_db_pool_wait_seconds_sum 2425.754219544877
+ledgerflow_db_pool_wait_seconds_bucket{le="0.005"} 9060.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.01"} 9273.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.02"} 9827.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.03"} 10488.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.05"} 11933.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.075"} 13682.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.1"} 15341.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.15"} 17870.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.2"} 19691.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.3"} 21924.0
+ledgerflow_db_pool_wait_seconds_bucket{le="0.5"} 23304.0
+ledgerflow_db_pool_wait_seconds_bucket{le="1.0"} 23826.0
+ledgerflow_db_pool_wait_seconds_bucket{le="2.0"} 23875.0
+ledgerflow_db_pool_wait_seconds_bucket{le="5.0"} 23875.0
+ledgerflow_db_pool_wait_seconds_bucket{le="10.0"} 23875.0
+ledgerflow_db_pool_wait_seconds_bucket{le="+Inf"} 23875.0
+ledgerflow_db_pool_wait_seconds_count 23875.0
+# HELP ledgerflow_reconciliation_run_seconds Duration of completed runs.
+# TYPE ledgerflow_reconciliation_run_seconds histogram
+ledgerflow_reconciliation_run_seconds_sum 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.05"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.1"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="0.5"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="1.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="5.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="15.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="60.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="120.0"} 0.0
+ledgerflow_reconciliation_run_seconds_bucket{le="+Inf"} 0.0
+ledgerflow_reconciliation_run_seconds_count 0.0
+# HELP ledgerflow_http_request_seconds Request duration by route template.
+# TYPE ledgerflow_http_request_seconds histogram
+ledgerflow_http_request_seconds_sum{method="POST",route="/v1/transfers",status="201"} 98094.66191844305
+ledgerflow_http_request_seconds_bucket{le="0.005",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="POST",route="/v1/transfers",status="201"} 0.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="POST",route="/v1/transfers",status="201"} 36.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="POST",route="/v1/transfers",status="201"} 749.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="POST",route="/v1/transfers",status="201"} 2365.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="POST",route="/v1/transfers",status="201"} 17382.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="POST",route="/v1/transfers",status="201"} 23875.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="POST",route="/v1/transfers",status="201"} 23875.0
+ledgerflow_http_request_seconds_count{method="POST",route="/v1/transfers",status="201"} 23875.0
+ledgerflow_http_request_seconds_sum{method="GET",route="/health/ready",status="200"} 19.056792335992213
+ledgerflow_http_request_seconds_bucket{le="0.005",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.01",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.02",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.03",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.05",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.075",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.1",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.15",method="GET",route="/health/ready",status="200"} 1.0
+ledgerflow_http_request_seconds_bucket{le="0.2",method="GET",route="/health/ready",status="200"} 2.0
+ledgerflow_http_request_seconds_bucket{le="0.3",method="GET",route="/health/ready",status="200"} 2.0
+ledgerflow_http_request_seconds_bucket{le="0.5",method="GET",route="/health/ready",status="200"} 2.0
+ledgerflow_http_request_seconds_bucket{le="1.0",method="GET",route="/health/ready",status="200"} 2.0
+ledgerflow_http_request_seconds_bucket{le="2.0",method="GET",route="/health/ready",status="200"} 4.0
+ledgerflow_http_request_seconds_bucket{le="5.0",method="GET",route="/health/ready",status="200"} 10.0
+ledgerflow_http_request_seconds_bucket{le="10.0",method="GET",route="/health/ready",status="200"} 10.0
+ledgerflow_http_request_seconds_bucket{le="+Inf",method="GET",route="/health/ready",status="200"} 10.0
+ledgerflow_http_request_seconds_count{method="GET",route="/health/ready",status="200"} 10.0

@@ -150,6 +150,26 @@ def test_waiter_takes_over_when_the_key_owner_aborts(bank: Bank) -> None:
     assert bank.balance(a) == 90 and bank.count("transfers") == 1
 
 
+def test_waiting_for_a_key_does_not_lock_accounts(bank: Bank, db: TestDatabase) -> None:
+    """The lock order rests on this: whoever waits for a key must hold nothing else."""
+    a, b = bank.account(funds=100), bank.account("bob")
+    outsider = create_engine(db.superuser_url, poolclass=pool.NullPool)
+    with ThreadPoolExecutor(1) as executor, outsider.connect() as conn, conn.begin():
+        conn.execute(
+            text(
+                "INSERT INTO idempotency_requests (scope, key, operation, fingerprint)"
+                " VALUES ('alice', 'contested', 'transfer', repeat('0', 64))"
+            )
+        )
+        waiter = executor.submit(bank.transfer, a, b, 10, "contested")
+        wait_until_blocked(bank)
+        bank.transfer(a, b, 20)  # same accounts, another key: must not block
+        assert not waiter.done()
+        conn.rollback()
+        assert not waiter.result(10).replayed
+    assert bank.balance(a) == 70
+
+
 @pytest.mark.parametrize("point", ["after_reserve", "before_commit"])
 def test_failure_before_commit_leaves_no_trace(bank: Bank, point: str) -> None:
     a, b = bank.account(funds=100), bank.account("bob")

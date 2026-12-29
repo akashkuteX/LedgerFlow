@@ -10,6 +10,7 @@ from __future__ import annotations
 import random
 import time
 from collections.abc import Callable
+from uuid import UUID
 
 from sqlalchemy import Connection, Engine
 from sqlalchemy.exc import DBAPIError
@@ -93,11 +94,26 @@ class PostingService:
         started = time.perf_counter()
         with self._engine.begin() as conn:
             metrics.POOL_WAIT.observe(time.perf_counter() - started)
-            if not ledger.reserve_key(conn, principal.scope, key, command.operation, fingerprint):
+            accounts = None
+            if command.source and command.destination:
+                accounts = ledger.reserve_and_lock(
+                    conn,
+                    principal.scope,
+                    key,
+                    command.operation,
+                    fingerprint,
+                    (command.source, command.destination),
+                )
+                reserved = accounts is not None
+            else:  # a reversal learns its accounts from the original transfer
+                reserved = ledger.reserve_key(
+                    conn, principal.scope, key, command.operation, fingerprint
+                )
+            if not reserved:
                 return self._replay(conn, principal.scope, key, fingerprint)
             hook("after_reserve")
             try:
-                posting = self._post(conn, principal, key, command)
+                posting = self._post(conn, principal, key, command, accounts)
             except Rejected as exc:  # raised only before anything was written to the journal
                 rejection = exc.code
                 ledger.reject(conn, principal.scope, key, rejection)
@@ -115,7 +131,14 @@ class PostingService:
             raise LedgerError(request.error_code, replayed=True)
         return PostingResult(ledger.get_posting(conn, request.journal_transaction_id), True)
 
-    def _post(self, conn: Connection, principal: Principal, key: str, command: Command) -> Posting:
+    def _post(
+        self,
+        conn: Connection,
+        principal: Principal,
+        key: str,
+        command: Command,
+        accounts: dict[UUID, Account] | None,
+    ) -> Posting:
         reverses_id = None
         if command.reverses is not None:
             original = ledger.find_transfer(conn, command.reverses)
@@ -129,7 +152,8 @@ class PostingService:
             amount = command.amount_minor
 
         # Everything below is decided on rows nobody else can change until we commit.
-        accounts = ledger.lock_accounts(conn, (source, destination))
+        if accounts is None:
+            accounts = ledger.lock_accounts(conn, (source, destination))
         src, dst = accounts.get(source), accounts.get(destination)
         if src is None or dst is None or not self._may_post(principal, command, src, dst):
             raise Rejected("account_not_found")

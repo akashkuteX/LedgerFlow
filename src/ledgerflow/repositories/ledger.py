@@ -16,6 +16,15 @@ _RESERVE = text("""
     INSERT INTO idempotency_requests (scope, key, operation, fingerprint)
     VALUES (:scope, :key, :operation, :fingerprint)
     ON CONFLICT (scope, key) DO NOTHING RETURNING 1""")
+# The key is claimed first: EXISTS over the insert is a one-time filter, evaluated before any
+# account row is read. A caller that has to wait for the key therefore holds no account lock.
+_RESERVE_AND_LOCK = text(f"""
+    WITH claimed AS (
+        INSERT INTO idempotency_requests (scope, key, operation, fingerprint)
+        VALUES (:scope, :key, :operation, :fingerprint)
+        ON CONFLICT (scope, key) DO NOTHING RETURNING 1)
+    SELECT {_ACCOUNT} FROM accounts WHERE id = ANY(:ids) AND EXISTS (SELECT 1 FROM claimed)
+    ORDER BY id FOR UPDATE""")
 _FIND_REQUEST = text("""
     SELECT operation, fingerprint, outcome, journal_transaction_id, error_code
     FROM idempotency_requests WHERE scope = :scope AND key = :key""")
@@ -60,6 +69,22 @@ def reserve_key(conn: Connection, scope: str, key: str, operation: str, fingerpr
     """Claim the key. Blocks while another transaction holds it; False if it is already used."""
     params = {"scope": scope, "key": key, "operation": operation, "fingerprint": fingerprint}
     return conn.execute(_RESERVE, params).first() is not None
+
+
+def reserve_and_lock(
+    conn: Connection,
+    scope: str,
+    key: str,
+    operation: str,
+    fingerprint: str,
+    ids: Iterable[UUID],
+) -> dict[UUID, Account] | None:
+    """``reserve_key`` and ``lock_accounts`` in one round trip. None if the key is taken."""
+    params = {"scope": scope, "key": key, "operation": operation, "fingerprint": fingerprint}
+    rows = conn.execute(_RESERVE_AND_LOCK, params | {"ids": sorted(set(ids))}).all()
+    if not rows and find_request(conn, scope, key).outcome != "pending":
+        return None  # only this transaction can see its own undecided key
+    return {row.id: Account(**row._mapping) for row in rows}
 
 
 def find_request(conn: Connection, scope: str, key: str) -> Row[Any]:
