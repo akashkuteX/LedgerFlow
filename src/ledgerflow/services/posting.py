@@ -1,8 +1,7 @@
-"""Atomic posting. One call is one short READ COMMITTED transaction.
+"""Atomic posting: authorization, retries and error mapping around ``post_ledger``.
 
-Lock order, everywhere: idempotency key, then accounts by ascending ID. A transaction waiting
-for a key holds nothing else, and account locks are always taken in the same order, so the
-waits here cannot form a cycle. See docs/correctness.md.
+The database function claims the idempotency key, locks accounts in ascending ID order, decides
+and writes, all in one READ COMMITTED transaction. See docs/correctness.md for the lock order.
 """
 
 from __future__ import annotations
@@ -10,21 +9,13 @@ from __future__ import annotations
 import random
 import time
 from collections.abc import Callable
-from uuid import UUID
 
-from sqlalchemy import Connection, Engine
+from sqlalchemy import Engine
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.exc import TimeoutError as PoolTimeout
 
 from ledgerflow.domain.errors import LedgerError
-from ledgerflow.domain.models import (
-    MAX_CUSTOMER_BALANCE_MINOR,
-    Account,
-    Command,
-    Posting,
-    PostingResult,
-    Principal,
-)
+from ledgerflow.domain.models import Command, Posting, PostingResult, Principal
 from ledgerflow.observability import metrics
 from ledgerflow.repositories import ledger
 
@@ -36,6 +27,8 @@ BUSY_SQLSTATES = {"55P03", "57014", "53300"}
 # the whole transaction again under the same key resolves that either way.
 LOST_SQLSTATES = {None, "57P01", "57P02", "57P03", "25P03", "08000", "08003", "08006"}
 
+POSTING_FIELDS = tuple(Posting.__dataclass_fields__)
+
 Hook = Callable[[str], None]
 
 
@@ -43,17 +36,10 @@ def no_hook(_: str) -> None:
     pass
 
 
-class Rejected(Exception):
-    """A business rule said no. The code is stored under the idempotency key."""
-
-    def __init__(self, code: str) -> None:
-        self.code = code
-        super().__init__(code)
-
-
 class PostingService:
     def __init__(self, engine: Engine, max_attempts: int = 5) -> None:
         self._engine = engine
+        self._autocommit = engine.execution_options(isolation_level="AUTOCOMMIT")
         self._max_attempts = max_attempts
 
     def execute(
@@ -89,93 +75,18 @@ class PostingService:
     def _attempt(
         self, principal: Principal, key: str, command: Command, hook: Hook
     ) -> PostingResult:
-        fingerprint = command.fingerprint(principal.scope)
-        rejection: str | None = None
         started = time.perf_counter()
-        with self._engine.begin() as conn:
+        # Normally the call is its own transaction and commits as it returns. Fault tests need
+        # to stop between the writes and COMMIT, so a hook gets an explicit transaction.
+        engine = self._autocommit if hook is no_hook else self._engine
+        with engine.connect() as conn:
             metrics.POOL_WAIT.observe(time.perf_counter() - started)
-            accounts = None
-            if command.source and command.destination:
-                accounts = ledger.reserve_and_lock(
-                    conn,
-                    principal.scope,
-                    key,
-                    command.operation,
-                    fingerprint,
-                    (command.source, command.destination),
-                )
-                reserved = accounts is not None
-            else:  # a reversal learns its accounts from the original transfer
-                reserved = ledger.reserve_key(
-                    conn, principal.scope, key, command.operation, fingerprint
-                )
-            if not reserved:
-                return self._replay(conn, principal.scope, key, fingerprint)
-            hook("after_reserve")
-            try:
-                posting = self._post(conn, principal, key, command, accounts)
-            except Rejected as exc:  # raised only before anything was written to the journal
-                rejection = exc.code
-                ledger.reject(conn, principal.scope, key, rejection)
-            hook("before_commit")
-        if rejection:
-            raise LedgerError(rejection)
-        return PostingResult(posting, replayed=False)
-
-    @staticmethod
-    def _replay(conn: Connection, scope: str, key: str, fingerprint: str) -> PostingResult:
-        request = ledger.find_request(conn, scope, key)
-        if request.fingerprint != fingerprint:
-            raise LedgerError("idempotency_key_conflict")
-        if request.outcome == "rejected":
-            raise LedgerError(request.error_code, replayed=True)
-        return PostingResult(ledger.get_posting(conn, request.journal_transaction_id), True)
-
-    def _post(
-        self,
-        conn: Connection,
-        principal: Principal,
-        key: str,
-        command: Command,
-        accounts: dict[UUID, Account] | None,
-    ) -> Posting:
-        reverses_id = None
-        if command.reverses is not None:
-            original = ledger.find_transfer(conn, command.reverses)
-            if original is None:
-                raise Rejected("transfer_not_found")
-            source, destination = original.destination_account_id, original.source_account_id
-            amount, reverses_id = original.amount_minor, original.journal_transaction_id
-        else:
-            assert command.source and command.destination  # noqa: S101 - checked by Command
-            source, destination = command.source, command.destination
-            amount = command.amount_minor
-
-        # Everything below is decided on rows nobody else can change until we commit.
-        if accounts is None:
-            accounts = ledger.lock_accounts(conn, (source, destination))
-        src, dst = accounts.get(source), accounts.get(destination)
-        if src is None or dst is None or not self._may_post(principal, command, src, dst):
-            raise Rejected("account_not_found")
-        if reverses_id is not None and ledger.is_reversed(conn, reverses_id):
-            raise Rejected("already_reversed")
-        if "closed" in (src.status, dst.status):
-            raise Rejected("account_closed")
-        if src.type == "customer" and src.balance_minor < amount:
-            raise Rejected("insufficient_funds")
-        if dst.balance_minor + amount > MAX_CUSTOMER_BALANCE_MINOR:
-            raise Rejected("balance_limit_exceeded")
-
-        return ledger.write_posting(
-            conn, principal.scope, key, command.operation, source, destination, amount, reverses_id
-        )
-
-    @staticmethod
-    def _may_post(principal: Principal, command: Command, src: Account, dst: Account) -> bool:
-        if dst.type != "customer":
-            return False
-        if command.operation == "funding":
-            return src.type == "system"
-        # Only the owner may spend from an account; admins do not get a shortcut.
-        owns = command.operation == "reversal" or src.owner_scope == principal.scope
-        return src.type == "customer" and owns
+            row = ledger.post(conn, principal.scope, key, command)
+            if hook is not no_hook:
+                hook("before_commit")
+                conn.commit()
+        if row.error_code:
+            raise LedgerError(row.error_code, replayed=row.replayed and row.outcome == "rejected")
+        values = row._mapping
+        posting = Posting(**{f: values[f] for f in POSTING_FIELDS})
+        return PostingResult(posting, replayed=row.replayed)

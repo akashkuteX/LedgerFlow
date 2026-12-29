@@ -1,4 +1,7 @@
-"""Try to corrupt the ledger with direct SQL. Every attempt must fail in the database."""
+"""Try to corrupt the ledger with direct SQL. Every attempt must fail in the database.
+
+The app role is refused by its privileges, the owner by constraints and triggers.
+"""
 
 from uuid import uuid4
 
@@ -87,8 +90,10 @@ def run(engine: Engine, statements: list[str], ids: dict[str, object]) -> None:
             conn.execute(text(sql), {k: v for k, v in ids.items() if f":{k}" in sql})
 
 
-def test_a_valid_hand_written_posting_is_accepted(bank: Bank, ids: dict[str, object]) -> None:
-    run(bank.engine, GOOD, ids)
+def test_a_valid_hand_written_posting_is_accepted(
+    bank: Bank, owner_engine: Engine, ids: dict[str, object]
+) -> None:
+    run(owner_engine, GOOD, ids)  # so the failures below are about what each one changes
     assert bank.balance(ids["a"]) == 95  # type: ignore[arg-type]
 
 
@@ -163,10 +168,12 @@ def test_checking_early_does_not_open_a_gap(
     assert bank.count("transfers") == 0
 
 
-def test_no_transfer_row_can_join_an_old_funding(bank: Bank, ids: dict[str, object]) -> None:
+def test_no_transfer_row_can_join_an_old_funding(
+    bank: Bank, owner_engine: Engine, ids: dict[str, object]
+) -> None:
     old = bank.fund(ids["b"], 5).posting.journal_transaction_id  # type: ignore[arg-type]
     with pytest.raises(DBAPIError):
-        run(bank.engine, [transfer()], ids | {"j": old})
+        run(owner_engine, [transfer()], ids | {"j": old})
 
 
 def test_app_role_owns_nothing(bank: Bank) -> None:
@@ -181,3 +188,11 @@ def test_app_role_owns_nothing(bank: Bank) -> None:
         )
         is False
     )
+
+
+def test_app_role_can_write_money_only_through_the_function(
+    bank: Bank, ids: dict[str, object]
+) -> None:
+    for sql in (GOOD[0], GOOD[1], GOOD[3], GOOD[4], "UPDATE accounts SET status = 'closed'"):
+        with pytest.raises(DBAPIError, match="permission denied"):
+            run(bank.engine, [sql], ids)

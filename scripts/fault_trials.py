@@ -44,8 +44,6 @@ from ledgerflow.services.posting import PostingService
 from scripts.disposable import ROOT, Disposable, disposable_database
 from scripts.provenance import source_state
 
-# Before anything is written to the journal, and after everything is, still uncommitted.
-PRE_POINTS = ["after_reserve", "before_commit"]
 KEY = "fault-client-key-0000"
 FUNDS = 10_000_000
 ADMIN_URL = "postgresql+psycopg://postgres:postgres@127.0.0.1:55432/postgres"
@@ -175,9 +173,9 @@ class Lane:
 
     def trial(self, kind: str, number: int) -> dict[str, Any]:
         point = {
-            "pre_commit": PRE_POINTS[number % 2],
+            "pre_commit": "before_commit",
             "post_commit": "after_commit",
-            "backend_kill": PRE_POINTS[number % 2],
+            "backend_kill": "before_commit",
         }[kind]
         name, amount = f"{kind.replace('_', '-')}-{number}", 1 + number % 100
         result: dict[str, Any] = {"trial": name, "kind": kind, "point": point, "injected": False}

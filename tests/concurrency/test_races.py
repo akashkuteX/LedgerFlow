@@ -170,14 +170,13 @@ def test_waiting_for_a_key_does_not_lock_accounts(bank: Bank, db: TestDatabase) 
     assert bank.balance(a) == 70
 
 
-@pytest.mark.parametrize("point", ["after_reserve", "before_commit"])
-def test_failure_before_commit_leaves_no_trace(bank: Bank, point: str) -> None:
+def test_failure_before_commit_leaves_no_trace(bank: Bank) -> None:
     a, b = bank.account(funds=100), bank.account("bob")
     keys = bank.count("idempotency_requests")
     entries = bank.count("journal_entries")
 
     def fail(at: str) -> None:
-        if at == point:
+        if at == "before_commit":
             raise RuntimeError(at)
 
     with pytest.raises(RuntimeError):
@@ -210,7 +209,8 @@ def test_lock_timeout_is_retryable_with_the_same_key(bank: Bank, db: TestDatabas
     a, b = bank.account(funds=100), bank.account("bob")
     impatient = make_engine(Settings(database_url=db.app_url, lock_timeout_ms=200))
     service, command = PostingService(impatient), Command("transfer", a, b, 10)
-    with bank.engine.connect() as conn, conn.begin():
+    outsider = create_engine(db.superuser_url, poolclass=pool.NullPool)
+    with outsider.connect() as conn, conn.begin():
         conn.execute(text("SELECT 1 FROM accounts WHERE id = :id FOR UPDATE"), {"id": a})
         with pytest.raises(LedgerError, match="temporarily_unavailable"):
             service.execute(ALICE, "k", command)
@@ -219,16 +219,13 @@ def test_lock_timeout_is_retryable_with_the_same_key(bank: Bank, db: TestDatabas
     assert bank.balance(a) == 90
 
 
-@pytest.mark.parametrize("point", ["after_reserve", "before_commit"])
-def test_losing_the_connection_mid_transaction_posts_once(
-    bank: Bank, db: TestDatabase, point: str
-) -> None:
+def test_losing_the_connection_mid_transaction_posts_once(bank: Bank, db: TestDatabase) -> None:
     a, b = bank.account(funds=100), bank.account("bob")
     outsider = create_engine(db.superuser_url, poolclass=pool.NullPool)
     killed = []
 
     def kill_backend(at: str) -> None:
-        if at == point and not killed:
+        if at == "before_commit" and not killed:
             with outsider.begin() as conn:
                 killed.extend(
                     conn.execute(

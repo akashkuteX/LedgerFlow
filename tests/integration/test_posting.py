@@ -1,10 +1,9 @@
 import pytest
 from conftest import ADMIN, ALICE, BOB, Bank
-from sqlalchemy import text
+from sqlalchemy import Engine, text
 
 from ledgerflow.domain.errors import LedgerError
 from ledgerflow.domain.models import SYSTEM_ACCOUNT_ID, Command
-from ledgerflow.services import posting
 
 
 def rejected(code: str, call) -> LedgerError:  # type: ignore[no-untyped-def]
@@ -75,13 +74,23 @@ def test_same_key_is_independent_across_principals(bank: Bank) -> None:
     assert not two.replayed and one.posting.id != two.posting.id
 
 
-def test_closed_account_and_balance_limit(bank: Bank, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_closed_account(bank: Bank, owner_engine: Engine) -> None:
     a, b = bank.account(funds=100), bank.account("bob")
-    with bank.engine.begin() as conn:
+    with owner_engine.begin() as conn:
         conn.execute(text("UPDATE accounts SET status = 'closed' WHERE id = :id"), {"id": b})
     rejected("account_closed", lambda: bank.transfer(a, b, 1))
-    rich = bank.account("bob", funds=1_000)
-    monkeypatch.setattr(posting, "MAX_CUSTOMER_BALANCE_MINOR", 1_000)
+
+
+def test_balance_limit(bank: Bank) -> None:
+    a, rich = bank.account(funds=100), bank.account("bob")
+    with bank.engine.begin() as conn:  # fill it up: 1,000 fundings of the largest amount
+        conn.execute(
+            text("""
+                SELECT count(f.id) FROM generate_series(1, 1000) n, post_ledger(
+                    'ops', 'fill-' || n, 'funding', repeat('0', 64), :system, :rich,
+                    1000000000000, 'USD', NULL, gen_random_uuid(), gen_random_uuid()) f"""),
+            {"system": SYSTEM_ACCOUNT_ID, "rich": rich},
+        )
     rejected("balance_limit_exceeded", lambda: bank.transfer(a, rich, 1))
 
 

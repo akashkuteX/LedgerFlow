@@ -10,12 +10,14 @@ What LedgerFlow guarantees, what enforces it, and how it is tested. Tests are na
 | A posting has exactly two entries, opposite and equal, on the expected accounts | Deferred constraint trigger `check_posting`, at `COMMIT` |
 | History never changes | `append_only` triggers reject `UPDATE`, `DELETE` and `TRUNCATE`; a late entry fails `check_posting` |
 | A cached balance equals the sum of its entries | Accounts open at zero, and only the `apply_entry` trigger can move `balance_minor` |
-| A customer balance is never negative | Row lock and check in the service, `CHECK` constraint behind it |
+| A customer balance is never negative | Row lock and check in `post_ledger`, `CHECK` constraint behind it |
 | One key has one outcome | Primary key `(scope, key)`; outcome is final once set; `pending` cannot commit |
 | Every posting came from exactly one key | `check_posting` requires the matching `idempotency_requests` row |
 
-The API connects as `ledger_app`. That role owns no tables, has no `UPDATE` privilege on balances
-or the journal, and cannot disable triggers.
+The API connects as `ledger_app`. That role owns no tables and cannot insert into, update or delete
+from the journal, transfers, keys or balances. Its only way to move money is to call the
+`post_ledger` function, and the constraints and triggers above also check what that function
+writes.
 
 **What this does not stop.** The table owner or a superuser can disable triggers or drop
 constraints. The SQL audit exists to detect that afterwards.
@@ -30,7 +32,8 @@ together always add up to zero.
 
 ## Locks
 
-Every posting is one `READ COMMITTED` transaction that takes locks in one order:
+Every posting is one call to `post_ledger`, which is one `READ COMMITTED` transaction. It takes locks
+in one order:
 
 1. The idempotency key, by inserting its row. A second request with the same key waits here.
 2. All accounts involved, in one `SELECT ... ORDER BY id FOR UPDATE`.
