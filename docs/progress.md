@@ -29,3 +29,14 @@ Pinned and locked dependencies, settings, Compose with separate owner and runtim
 health endpoints, per-test databases, CI definition.
 
 Verified: `10 passed`; ruff and mypy clean; `docker compose up --wait api` reports ready.
+
+## Phase 2: accounting
+
+Schema `0002`, posting service, SQL audit. Balances have no direct write path: an insert into
+`journal_entries` moves them through a trigger, and the app role has no privilege on the column.
+Every posting is re-checked at commit by a deferred constraint trigger.
+
+Verified: `35 passed`, including 19 invalid postings tried as both the app role and the table
+owner, 15 attempts to rewrite history, one negative control for each of the 13 audit checks, and
+60 random operation sequences compared with an in-memory model. The full audit runs after every
+database test.
