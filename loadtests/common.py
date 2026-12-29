@@ -65,4 +65,4 @@ def write_samples(path: Path, rows: list[dict[str, Any]]) -> None:
 
 
 def write_json(path: Path, value: object) -> None:
-    path.write_text(json.dumps(value, indent=2) + "\n")
+    path.write_text(json.dumps(value, indent=2) + "\n", newline="\n")

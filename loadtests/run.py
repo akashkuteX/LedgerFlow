@@ -70,7 +70,7 @@ class Bench:
         command = ["docker", "compose", *args]
         done = subprocess.run(command, cwd=ROOT, env=self.env, capture_output=True, text=True)
         if output:
-            output.write_text(done.stdout + done.stderr, encoding="utf-8")
+            output.write_text(done.stdout + done.stderr, encoding="utf-8", newline="\n")
         if done.returncode:
             raise RuntimeError(f"{' '.join(command)}\n{done.stdout[-3000:]}{done.stderr[-3000:]}")
 
@@ -308,7 +308,7 @@ def scenario(
         sampler.finish()
         write_json(out / "system.json", sampler.system)
         write_json(out / "audit-during.json", sampler.audits)
-        (out / "metrics.prom").write_text(bench.metrics(), encoding="utf-8")
+        (out / "metrics.prom").write_text(bench.metrics(), encoding="utf-8", newline="\n")
     after = bench.audit()
     write_json(out / "audit-after.json", after)
 

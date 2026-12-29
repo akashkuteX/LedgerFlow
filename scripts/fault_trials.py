@@ -44,7 +44,8 @@ from ledgerflow.services.posting import PostingService
 from scripts.disposable import ROOT, Disposable, disposable_database
 from scripts.provenance import source_state
 
-PRE_POINTS = ["after_reserve", "after_journal", "after_debit", "before_commit"]
+# Before anything is written to the journal, and after everything is, still uncommitted.
+PRE_POINTS = ["after_reserve", "before_commit"]
 KEY = "fault-client-key-0000"
 FUNDS = 10_000_000
 ADMIN_URL = "postgresql+psycopg://postgres:postgres@127.0.0.1:55432/postgres"
@@ -174,9 +175,9 @@ class Lane:
 
     def trial(self, kind: str, number: int) -> dict[str, Any]:
         point = {
-            "pre_commit": PRE_POINTS[number % 4],
+            "pre_commit": PRE_POINTS[number % 2],
             "post_commit": "after_commit",
-            "backend_kill": PRE_POINTS[number % 4],
+            "backend_kill": PRE_POINTS[number % 2],
         }[kind]
         name, amount = f"{kind.replace('_', '-')}-{number}", 1 + number % 100
         result: dict[str, Any] = {"trial": name, "kind": kind, "point": point, "injected": False}
@@ -480,9 +481,9 @@ def main() -> int:
         "audit_ok": report["ok"],
         "passed": passed,
     }
-    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (out / "audit-after.json").write_text(json.dumps(report, indent=2) + "\n")
-    with (out / "trials.jsonl").open("w") as stream:
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", newline="\n")
+    (out / "audit-after.json").write_text(json.dumps(report, indent=2) + "\n", newline="\n")
+    with (out / "trials.jsonl").open("w", newline="\n") as stream:
         stream.writelines(json.dumps(r) + "\n" for r in results)
     print(json.dumps(summary, indent=2))
     for r in [r for r in results if not r["passed"]][:10]:

@@ -150,9 +150,7 @@ def test_waiter_takes_over_when_the_key_owner_aborts(bank: Bank) -> None:
     assert bank.balance(a) == 90 and bank.count("transfers") == 1
 
 
-@pytest.mark.parametrize(
-    "point", ["after_reserve", "after_journal", "after_debit", "before_commit"]
-)
+@pytest.mark.parametrize("point", ["after_reserve", "before_commit"])
 def test_failure_before_commit_leaves_no_trace(bank: Bank, point: str) -> None:
     a, b = bank.account(funds=100), bank.account("bob")
     keys = bank.count("idempotency_requests")
@@ -201,7 +199,7 @@ def test_lock_timeout_is_retryable_with_the_same_key(bank: Bank, db: TestDatabas
     assert bank.balance(a) == 90
 
 
-@pytest.mark.parametrize("point", ["after_debit", "before_commit"])
+@pytest.mark.parametrize("point", ["after_reserve", "before_commit"])
 def test_losing_the_connection_mid_transaction_posts_once(
     bank: Bank, db: TestDatabase, point: str
 ) -> None:

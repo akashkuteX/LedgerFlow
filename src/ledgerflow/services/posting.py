@@ -10,7 +10,6 @@ from __future__ import annotations
 import random
 import time
 from collections.abc import Callable
-from uuid import UUID
 
 from sqlalchemy import Connection, Engine
 from sqlalchemy.exc import DBAPIError
@@ -21,6 +20,7 @@ from ledgerflow.domain.models import (
     MAX_CUSTOMER_BALANCE_MINOR,
     Account,
     Command,
+    Posting,
     PostingResult,
     Principal,
 )
@@ -97,12 +97,10 @@ class PostingService:
                 return self._replay(conn, principal.scope, key, fingerprint)
             hook("after_reserve")
             try:
-                journal_id = self._post(conn, principal, command, hook)
-                ledger.decide_posted(conn, principal.scope, key, journal_id)
-                posting = ledger.get_posting(conn, journal_id)
+                posting = self._post(conn, principal, key, command)
             except Rejected as exc:  # raised only before anything was written to the journal
                 rejection = exc.code
-                ledger.decide_rejected(conn, principal.scope, key, rejection)
+                ledger.reject(conn, principal.scope, key, rejection)
             hook("before_commit")
         if rejection:
             raise LedgerError(rejection)
@@ -117,7 +115,7 @@ class PostingService:
             raise LedgerError(request.error_code, replayed=True)
         return PostingResult(ledger.get_posting(conn, request.journal_transaction_id), True)
 
-    def _post(self, conn: Connection, principal: Principal, command: Command, hook: Hook) -> UUID:
+    def _post(self, conn: Connection, principal: Principal, key: str, command: Command) -> Posting:
         reverses_id = None
         if command.reverses is not None:
             original = ledger.find_transfer(conn, command.reverses)
@@ -144,14 +142,9 @@ class PostingService:
         if dst.balance_minor + amount > MAX_CUSTOMER_BALANCE_MINOR:
             raise Rejected("balance_limit_exceeded")
 
-        journal_id = ledger.insert_journal(conn, command.operation, reverses_id)
-        hook("after_journal")
-        ledger.insert_entry(conn, journal_id, source, -amount)
-        hook("after_debit")
-        ledger.insert_entry(conn, journal_id, destination, amount)
-        if command.operation == "transfer":
-            ledger.insert_transfer(conn, journal_id, source, destination, amount)
-        return journal_id
+        return ledger.write_posting(
+            conn, principal.scope, key, command.operation, source, destination, amount, reverses_id
+        )
 
     @staticmethod
     def _may_post(principal: Principal, command: Command, src: Account, dst: Account) -> bool:

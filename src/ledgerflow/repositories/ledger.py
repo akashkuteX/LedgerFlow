@@ -19,21 +19,31 @@ _RESERVE = text("""
 _FIND_REQUEST = text("""
     SELECT operation, fingerprint, outcome, journal_transaction_id, error_code
     FROM idempotency_requests WHERE scope = :scope AND key = :key""")
-_DECIDE = text("""
-    UPDATE idempotency_requests
-    SET outcome = :outcome, journal_transaction_id = :journal_id, error_code = :error_code
+_REJECT = text("""
+    UPDATE idempotency_requests SET outcome = 'rejected', error_code = :error_code
     WHERE scope = :scope AND key = :key""")
 _LOCK_ACCOUNTS = text(f"""
     SELECT {_ACCOUNT} FROM accounts WHERE id = ANY(:ids) ORDER BY id FOR UPDATE""")
-_INSERT_JOURNAL = text("""
-    INSERT INTO journal_transactions (id, type, reverses_id) VALUES (:id, :type, :reverses_id)""")
-_INSERT_ENTRY = text("""
-    INSERT INTO journal_entries (journal_transaction_id, account_id, amount_minor, currency)
-    VALUES (:journal_id, :account_id, :amount, :currency)""")
-_INSERT_TRANSFER = text("""
-    INSERT INTO transfers (id, journal_transaction_id, source_account_id, destination_account_id,
-                           amount_minor, currency)
-    VALUES (:id, :journal_id, :source, :destination, :amount, :currency)""")
+# One statement, so one round trip. The entry trigger moves both balances; the deferred
+# triggers check the whole posting at COMMIT.
+_WRITE_POSTING = text("""
+    WITH journal AS (
+        INSERT INTO journal_transactions (id, type, reverses_id)
+        VALUES (:journal_id, :type, :reverses_id) RETURNING posted_at
+    ), entries AS (
+        INSERT INTO journal_entries (journal_transaction_id, account_id, amount_minor, currency)
+        VALUES (:journal_id, :source, -CAST(:amount AS bigint), :currency),
+               (:journal_id, :destination, :amount, :currency)
+    ), transfer AS (
+        INSERT INTO transfers (id, journal_transaction_id, source_account_id,
+                               destination_account_id, amount_minor, currency, posted_at)
+        SELECT :id, :journal_id, :source, :destination, :amount, :currency, posted_at
+        FROM journal WHERE CAST(:type AS text) = 'transfer'
+    ), decided AS (
+        UPDATE idempotency_requests SET outcome = 'posted', journal_transaction_id = :journal_id
+        WHERE scope = :scope AND key = :key
+    )
+    SELECT posted_at FROM journal""")
 _POSTING = """
     SELECT coalesce(t.id, j.id) AS id, j.id AS journal_transaction_id, j.type,
            d.account_id AS source_account_id, c.account_id AS destination_account_id,
@@ -56,30 +66,8 @@ def find_request(conn: Connection, scope: str, key: str) -> Row[Any]:
     return conn.execute(_FIND_REQUEST, {"scope": scope, "key": key}).one()
 
 
-def decide_posted(conn: Connection, scope: str, key: str, journal_id: UUID) -> None:
-    conn.execute(
-        _DECIDE,
-        {
-            "scope": scope,
-            "key": key,
-            "outcome": "posted",
-            "journal_id": journal_id,
-            "error_code": None,
-        },
-    )
-
-
-def decide_rejected(conn: Connection, scope: str, key: str, error_code: str) -> None:
-    conn.execute(
-        _DECIDE,
-        {
-            "scope": scope,
-            "key": key,
-            "outcome": "rejected",
-            "journal_id": None,
-            "error_code": error_code,
-        },
-    )
+def reject(conn: Connection, scope: str, key: str, error_code: str) -> None:
+    conn.execute(_REJECT, {"scope": scope, "key": key, "error_code": error_code})
 
 
 def lock_accounts(conn: Connection, ids: Iterable[UUID]) -> dict[UUID, Account]:
@@ -88,39 +76,33 @@ def lock_accounts(conn: Connection, ids: Iterable[UUID]) -> dict[UUID, Account]:
     return {row.id: Account(**row._mapping) for row in rows}
 
 
-def insert_journal(conn: Connection, kind: str, reverses_id: UUID | None) -> UUID:
+def write_posting(
+    conn: Connection,
+    scope: str,
+    key: str,
+    kind: str,
+    source: UUID,
+    destination: UUID,
+    amount: int,
+    reverses_id: UUID | None,
+) -> Posting:
+    """Write the journal transaction, both entries, the transfer row and the key's outcome."""
     journal_id = uuid4()
-    conn.execute(_INSERT_JOURNAL, {"id": journal_id, "type": kind, "reverses_id": reverses_id})
-    return journal_id
-
-
-def insert_entry(conn: Connection, journal_id: UUID, account_id: UUID, amount: int) -> None:
-    """Insert one signed entry. A database trigger applies it to the account balance."""
-    conn.execute(
-        _INSERT_ENTRY,
-        {
-            "journal_id": journal_id,
-            "account_id": account_id,
-            "amount": amount,
-            "currency": CURRENCY,
-        },
-    )
-
-
-def insert_transfer(
-    conn: Connection, journal_id: UUID, source: UUID, destination: UUID, amount: int
-) -> None:
-    conn.execute(
-        _INSERT_TRANSFER,
-        {
-            "id": uuid4(),
-            "journal_id": journal_id,
-            "source": source,
-            "destination": destination,
-            "amount": amount,
-            "currency": CURRENCY,
-        },
-    )
+    posting_id = uuid4() if kind == "transfer" else journal_id
+    params = {
+        "id": posting_id,
+        "journal_id": journal_id,
+        "type": kind,
+        "reverses_id": reverses_id,
+        "source": source,
+        "destination": destination,
+        "amount": amount,
+        "currency": CURRENCY,
+        "scope": scope,
+        "key": key,
+    }
+    posted_at = conn.execute(_WRITE_POSTING, params).scalar_one()
+    return Posting(posting_id, journal_id, kind, source, destination, amount, CURRENCY, posted_at)
 
 
 def get_posting(conn: Connection, journal_id: UUID) -> Posting:
