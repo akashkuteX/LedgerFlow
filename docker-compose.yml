@@ -82,5 +82,13 @@ services:
     depends_on:
       migrate: { condition: service_completed_successfully }
 
+  # Load generators, seeding and audits. Started on demand by loadtests/run.py.
+  loadgen:
+    profiles: ["bench"]
+    build: { context: ., target: bench }
+    image: ledgerflow-v2:bench
+    environment:
+      LEDGERFLOW_ENV: ${LEDGERFLOW_ENV:-development}
+
 volumes:
   dbdata:

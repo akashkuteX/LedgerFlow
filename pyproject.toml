@@ -70,7 +70,7 @@ ignore = ["S311", "S608", "B008"]
 
 [tool.mypy]
 strict = true
-files = ["src", "scripts"]
+files = ["src", "scripts", "loadtests"]
 mypy_path = "src"
 explicit_package_bases = true
 
