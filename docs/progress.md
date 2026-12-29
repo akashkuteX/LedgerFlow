@@ -59,3 +59,21 @@ Verified: `12 passed` in `tests/reconciliation`.
   0 false positives. Repeating the run and resending the feed opened nothing new. After
   corrections all 40 resolved and 1,020 of 1,020 matched.
 * A real worker process was killed at each of 5 points; a new worker finished with exact results.
+
+## Phase 5: fault injection
+
+Verified: run `20261229T144225Z-faults`, clean tree at `9e6950c`, 240 of 240 trials injected and
+passed, audit clean.
+
+| Fault | Trials | Result |
+|---|---:|---|
+| API process killed before commit (4 points, 25 each) | 100 | nothing persisted; retry posted once |
+| API process killed after commit, before the response | 100 | retry returned the original transfer ID |
+| PostgreSQL session terminated mid-transaction | 40 | API recovered by itself; posted once |
+
+The same run also covers a retry storm (60 keys, 600 clients, short timeouts: 60 postings) and
+`SIGKILL` of PostgreSQL under load (no acknowledged transfer lost, none posted twice).
+
+Two earlier full runs are kept as `*-faults-harness-race`. They ended with 3 and 2 trials that
+never reached injection, because the harness read a marker file too early (then hit a Windows file
+lock). No ledger check failed in either. Both causes are fixed.
