@@ -29,12 +29,16 @@ class Settings:
     statement_timeout_ms: int = 10_000
     idle_in_transaction_timeout_ms: int = 15_000
     max_attempts: int = 5
+    failpoint_token: str = field(repr=False, default="")
+    failpoint_dir: str = ""
     host: str = "0.0.0.0"  # noqa: S104 - runs inside a container
     port: int = 8000
 
     def __post_init__(self) -> None:
         if self.env not in ENVIRONMENTS:
             raise ValueError(f"LEDGERFLOW_ENV must be one of {ENVIRONMENTS}")
+        if self.failpoint_token and self.env != "test":
+            raise ValueError("failpoints are only allowed when LEDGERFLOW_ENV=test")
 
 
 def parse_api_keys(raw: str) -> tuple[ApiKey, ...]:
@@ -62,6 +66,8 @@ def load_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         pool_size=integer("LEDGERFLOW_POOL_SIZE", 8),
         lock_timeout_ms=integer("LEDGERFLOW_LOCK_TIMEOUT_MS", 3_000),
         statement_timeout_ms=integer("LEDGERFLOW_STATEMENT_TIMEOUT_MS", 10_000),
+        failpoint_token=environ.get("LEDGERFLOW_FAILPOINT_TOKEN", ""),
+        failpoint_dir=environ.get("LEDGERFLOW_FAILPOINT_DIR", ""),
         host=environ.get("LEDGERFLOW_HOST", "0.0.0.0"),  # noqa: S104
         port=integer("LEDGERFLOW_PORT", 8000),
     )
